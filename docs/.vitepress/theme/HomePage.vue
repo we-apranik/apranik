@@ -110,6 +110,30 @@
           <text class="stage" x="720" y="86" text-anchor="middle">SHIP</text>
           <text class="stage" x="1160" y="20" text-anchor="middle">UPDATE</text>
         </svg>
+      <svg class="metro-v" viewBox="24 0 336 520" role="img" aria-label="A researcher writes a module, the core maintainers review it, and it ships in a core release. From there four lines carry it to two clients and two panels, which only update the core.">
+          <g class="lines">
+            <path class="l-green" d="M50 50V250"/>
+            <path class="l-blue" d="M50 250V320Q50 340 70 340H100"/>
+            <path class="l-blue" d="M50 250V370Q50 390 70 390H100"/>
+            <path class="l-blue" d="M50 250V420Q50 440 70 440H100"/>
+            <path class="l-blue" d="M50 250V470Q50 490 70 490H100"/>
+          </g>
+          <g class="stops">
+            <circle cx="50" cy="50" r="9"/><circle cx="50" cy="150" r="9"/><circle cx="50" cy="250" r="9"/>
+            <circle cx="100" cy="340" r="9"/><circle cx="100" cy="390" r="9"/><circle cx="100" cy="440" r="9"/><circle cx="100" cy="490" r="9"/>
+          </g>
+          <g class="names">
+            <text x="78" y="56">Researcher</text><text x="78" y="156">Core maintainers</text><text x="78" y="256">Core release</text>
+            <text x="128" y="346">Client</text><text x="128" y="396">Client</text><text x="128" y="446">Panel</text><text x="128" y="496">Panel</text>
+          </g>
+          <text class="sub" x="78" y="78">writes a module</text>
+          <text class="sub" x="78" y="178">reviews it on its own</text>
+          <text class="sub" x="78" y="278">ships to everyone</text>
+          <text class="stage" x="78" y="34">ADD</text>
+          <text class="stage" x="78" y="134">REVIEW</text>
+          <text class="stage" x="78" y="234">SHIP</text>
+          <text class="stage" x="128" y="316">UPDATE</text>
+        </svg>
         <p class="metro-note">Each app updates the core. Nothing is rebuilt.</p>
         <ol class="mlist">
           <li><b>Researcher</b> writes a module.</li>
