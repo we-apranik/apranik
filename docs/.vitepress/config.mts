@@ -7,6 +7,7 @@ import { groupIconMdPlugin, groupIconVitePlugin } from "vitepress-plugin-group-i
 import { tabsMarkdownPlugin } from "vitepress-plugin-tabs";
 import { apranikTheme } from "./apranikJsonTheme.mts";
 import { configFieldCards } from "./configFieldCards.mts";
+import { tableCellLabels } from "./tableCellLabels.mts";
 import { addPageMetadata, siteAddress, siteWideHead } from "./pageMetadata.mts";
 import { navigation, sidebar } from "./sidebar.mts";
 
@@ -40,6 +41,7 @@ export default withPwa(defineConfig({
       md.use(tabsMarkdownPlugin);
       md.use(groupIconMdPlugin);
       md.use(configFieldCards);
+      md.use(tableCellLabels);
     },
   },
   vite: {
