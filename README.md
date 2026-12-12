@@ -19,7 +19,7 @@ Apranik is the shared infrastructure underneath the apps. Each part of a connect
 
 [![From a technique to a deployed module: a researcher writes one folder under module/, tests it without core, adds one line to core/registry/default.go, and it ships in the apranik binary. spec, the builder, core and other modules stay untouched.](docs/assets/diagrams/research-to-deployment.excalidraw.svg)](docs/assets/diagrams/research-to-deployment.excalidraw.svg)
 
-How the layers fit, and everything already built in, is on the [docs site](https://we-apranik.github.io/apranik/concepts/architecture/).
+How the layers fit, and everything already built in, is on the [docs site](https://we-apranik.github.io/apranik/how-it-works/architecture/).
 
 ## Quick start
 
@@ -67,9 +67,9 @@ curl --socks5-hostname 127.0.0.1:1080 https://example.com/
 ## Documentation
 
 - [Get started](https://we-apranik.github.io/apranik/get-started/overview/)
-- [Guides](https://we-apranik.github.io/apranik/guides/): set up a server and a client
+- [How it works](https://we-apranik.github.io/apranik/how-it-works/architecture/): the architecture
+- [Scenarios](https://we-apranik.github.io/apranik/scenarios/): set up a server and a client
 - [Configuration reference](https://we-apranik.github.io/apranik/configuration/)
-- [Architecture](https://we-apranik.github.io/apranik/concepts/architecture/)
 
 ## Contributing
 
