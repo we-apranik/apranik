@@ -16,7 +16,7 @@ Check the build:
 ```
 
 The output lists the version, the Go version, the platform and every module built
-in: transports, proxy protocols, sniffers, DNS servers and APIs. `apranik modules`
+in: transports, [proxy protocols](../how-it-works/glossary.md#proxy-protocol), [sniffers](../how-it-works/glossary.md#sniffer), DNS servers and APIs. `apranik modules`
 lists them with a one-line description of each.
 
 The binary reads one JSON config file. The next page writes a first one.
