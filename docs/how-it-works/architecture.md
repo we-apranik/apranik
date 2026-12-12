@@ -36,6 +36,24 @@ constructors, and no state. Its groups, one page each:
 - [From config file to running core](config-to-running-core.md)
 - [Core packages](core-packages.md): what each package owns
 - [UDP design](udp-design.md)
+- [Blueprint](blueprint.md)
+- [Builder and startup](builder-and-startup.md)
+- [Component roles](component-roles.md)
+- [Inbound](inbound.md)
+- [Handler](handler.md)
+- [Router](router.md)
+- [Datasets](datasets.md)
+- [Sniffing](sniffing.md)
+- [DNS resolver](dns-resolver.md)
+- [Relay](relay.md)
+- [Outbounds](outbounds.md)
+- [Outbound groups](outbound-groups.md)
+- [UDP sessions](udp-sessions.md)
+- [NAT](nat.md)
+- [Resumable UDP sessions](resumable-udp-sessions.md)
+- [Statistics](statistics.md)
+- [Logging](logging.md)
+- [APIs and the core provider](apis.md)
 - [Request lifecycle](request-lifecycle.md): one connection, end to end
 
 ## Package dependency graph
