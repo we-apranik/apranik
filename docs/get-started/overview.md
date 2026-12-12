@@ -35,8 +35,6 @@ later module.
 - **A core.** One `apranik` binary that apps and panels drive with a config file.
 - **A framework for new techniques.** What it offers is how quickly a technique
   becomes a module, not how many protocols it lists.
-- **Independent.** Its code is its own, and where it reads another core's files or
-  speaks its protocols, the [reference](../configuration/index.md) says so.
 
 ## Dependencies
 
@@ -46,4 +44,4 @@ ClientHello, and `golang.org/x/net`, for DNS messages and the Clash API's WebSoc
 ## Next
 
 - [Install and run](install.md) and write a [first configuration](first-configuration.md).
-- [Architecture](../concepts/architecture.md): how the pieces fit.
+- [Architecture](../how-it-works/architecture.md): how the pieces fit.

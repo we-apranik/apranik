@@ -1,7 +1,7 @@
 # Mux.Cool
 
 The `muxcool` key of a [VLESS](../protocol/vless.md) inbound or outbound: how
-[Mux.Cool](../../concepts/mux-cool.md) is used. On an outbound each key means
+[Mux.Cool](../../how-it-works/mux-cool.md) is used. On an outbound each key means
 "send"; on an inbound, "accept". Left out, UDP goes as XUDP and TCP is not
 multiplexed, as in Xray's and sing-box's clients.
 
@@ -41,7 +41,7 @@ an Xray or sing-box client's default UDP then fails.
 <span class="cfg cfg-type">boolean</span>
 <span class="cfg cfg-def">Default: <code>true</code></span>
 
-Use XUDP: one sub-connection carries every destination of a UDP session. `false`
+Use XUDP: one sub-connection carries every destination of a [UDP session](../../how-it-works/glossary.md#udp-session). `false`
 is refused, since plain Mux.Cool UDP is not built.
 
 ### `udp.xudp.global_id.enabled`

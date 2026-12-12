@@ -69,6 +69,6 @@ This port has no `users`, so every app on the machine can use it. Keep it on
 
 ## Where next
 
-- Reach a server outside the network: [Run Trojan over TLS](../guides/trojan-over-tls.md).
+- Reach a server outside the network: [Run Trojan over TLS](../scenarios/trojan-over-tls.md).
 - Choose what goes where: [routing](../configuration/routing/index.md).
 - Every top-level key: [configuration file](../configuration/index.md).
