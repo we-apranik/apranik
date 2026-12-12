@@ -114,7 +114,7 @@ go test -race ./module/sniffer/ssh
 ## 3. The registry line
 
 In `core/registry/default.go`, import the package as `sshsniffer` and add one line
-beside the other sniffers:
+beside the other [sniffers](../how-it-works/glossary.md#sniffer):
 
 ```go
 moduleRegistry.Sniffers().Register(sshsniffer.NewSnifferModule),

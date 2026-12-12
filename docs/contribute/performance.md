@@ -1,8 +1,8 @@
 # Performance guide
 
 How to make Apranik faster without making it worse. Read this before changing
-anything on a hot path: the relay, the handshake, sniffing, the UDP session or
-NAT, a transport, or a proxy protocol's read and write loop.
+anything on a hot path: the relay, the handshake, sniffing, the [UDP session](../how-it-works/glossary.md#udp-session) or
+NAT, a transport, or a [proxy protocol](../how-it-works/glossary.md#proxy-protocol)'s read and write loop.
 
 The general advice comes from a full reading of the
 [Go App Optimization Guide](https://goperf.dev/) (goperf.dev, read 2026-09-27),
@@ -161,7 +161,7 @@ buffer is always used.
 
 Read what has already arrived in one call; do not grow a peek by one byte at a
 time. `peekable.Stream` reads ahead at least 4 KB, and `sniff.Recognise` shows
-the sniffers every buffered byte. Before that change, a ClientHello arriving in
+the [sniffers](../how-it-works/glossary.md#sniffer) every buffered byte. Before that change, a ClientHello arriving in
 pieces cost the full 300 ms sniffing timeout.
 
 `PeekExactly` exists for the opposite case: when the stream underneath is
@@ -198,7 +198,7 @@ values from elsewhere. Options that must be set before bind go in
 ### DNS
 
 Go has no DNS cache, so Apranik has its own: `core/dns` caches answers for
-their TTL, and every base transport resolves through it. A cache
+their TTL, and every [base transport](../how-it-works/glossary.md#base-transport) resolves through it. A cache
 must respect how often records change; a stale answer breaks connections, so
 serving stale answers is off by default and bounded by `max_stale_age`.
 
@@ -218,7 +218,7 @@ name, record-type lists are shared, results stay in arrays unless two queries
 run at once, and a hostname is not handed to `netip.ParseAddr` to fail. The one
 allocation left is the slice returned, which the caller owns. The `udp`
 transport remembers a domain's address for 5 seconds, so a stream of datagrams
-to one domain does not ask the resolver per datagram: its write to a domain
+to one domain does not ask the [resolver](../how-it-works/glossary.md#resolver) per datagram: its write to a domain
 stays at 0 allocations.
 
 ### TLS

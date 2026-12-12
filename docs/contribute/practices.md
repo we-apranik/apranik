@@ -136,7 +136,7 @@ var errTooBig = errors.New("mymodule: too big") // callers can't match spec.ErrM
 - **Module tests never import core.** `module/sniffer/tls/sniffer_test.go` tests
   against real ClientHellos from `crypto/tls`, with no core at all.
 - Prefer real bytes and real sockets on `127.0.0.1` over mocks of the thing being
-  tested. `core/route/handler/handler_test.go` checks that two UDP sessions to one
+  tested. `core/route/handler/handler_test.go` checks that two [UDP sessions](../how-it-works/glossary.md#udp-session) to one
   destination do not cross, using a real UDP echo server.
 - Test what a user would notice: a startup error with the right location
   (`config/config_test.go` checks the path in each diagnostic), not internal
@@ -157,7 +157,7 @@ var errTooBig = errors.New("mymodule: too big") // callers can't match spec.ErrM
 
 - **Bound every length before allocating.** `module/proxy/http/wire` caps a request
   head at 64 KiB and 128 headers; `core/sniff` peeks at most 16 KiB.
-- **Decide early on garbage.** The HTTP sniffer refuses a stream from its first
+- **Decide early on garbage.** The HTTP [sniffer](../how-it-works/glossary.md#sniffer) refuses a stream from its first
   bytes when they cannot be a method, so a non-HTTP client is not held waiting.
 - **Compare credentials in constant time** (`crypto/subtle` in
   `module/proxy/socks5/server.go` and `module/proxy/http/wire/wire.go`).
