@@ -69,8 +69,9 @@ func (s *delayedRequestStream) sendRequestWith(payload []byte) (bool, error) {
 
 	message := append(s.unsentRequest, payload...)
 	s.unsentRequest = nil
+	_, err := s.Stream.Write(message)
 	s.requestSent.Store(true)
-	if _, err := s.Stream.Write(message); err != nil {
+	if err != nil {
 		return true, fmt.Errorf("delayedrequest: sending request: %w", err)
 	}
 	return true, nil
