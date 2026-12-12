@@ -1,6 +1,6 @@
 # PROXY protocol
 
-An inbound overlay that reads the PROXY protocol header (HAProxy's, versions 1 and
+An inbound overlay that reads the [PROXY protocol](../../how-it-works/glossary.md#proxy-protocol-header) header (HAProxy's, versions 1 and
 2) a load balancer writes before the client's bytes, and makes the client it names
 the connection's source. HAProxy (`send-proxy`), nginx (`proxy_protocol on`), AWS
 load balancers and Cloudflare Spectrum send it. Unlike

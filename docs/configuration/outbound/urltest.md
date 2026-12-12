@@ -68,7 +68,7 @@ it, two servers of similar speed would swap after every round.
   A member whose probe failed is tried last.
 - Until the first round ends, and when every probe fails, it keeps list order or
   its last good member.
-- A UDP session keeps the member it got first.
+- A [UDP session](../../how-it-works/glossary.md#udp-session) keeps the member it got first.
 - The group carries only the networks every member carries: one TCP-only member
   makes the group TCP-only.
 

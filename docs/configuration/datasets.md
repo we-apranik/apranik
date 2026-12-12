@@ -2,7 +2,7 @@
 
 Named lists of domains or IP ranges, read from files, that
 [routing rules](routing/rule.md) and [DNS rules](dns/rule.md) look up by tag. A
-dataset holds values only; rules decide what to do with them.
+[dataset](../how-it-works/glossary.md#dataset) holds values only; rules decide what to do with them.
 
 ## Structure
 

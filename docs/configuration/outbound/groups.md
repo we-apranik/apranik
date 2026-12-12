@@ -1,7 +1,7 @@
 # Outbound groups
 
 A group is an outbound that picks one of other outbounds, its members, for each
-connection. Core builds it; it is not a proxy protocol and has no server of its own.
+connection. Core builds it; it is not a [proxy protocol](../../how-it-works/glossary.md#proxy-protocol) and has no server of its own.
 Routing sends traffic to the group by its `tag`, like to any outbound.
 
 | Type | Picks | Measures |
@@ -46,7 +46,7 @@ A group has only `tag` and `protocol`: no `server`, `transport`, `dns_server`,
   can choose between a `urltest` and a single server. `check` refuses a group that contains itself, directly or through other groups.
 - A group carries only the networks every member carries: one TCP-only member makes
   the group TCP-only.
-- A UDP session keeps the member it got first; existing connections never move.
+- A [UDP session](../../how-it-works/glossary.md#udp-session) keeps the member it got first; existing connections never move.
 - `urltest` and `fallback` measure members with a [probe](../shared/probe.md) that
   starts with `run`, never with `check`.
 - [Statistics](../stats/index.md) count a connection under the group and under the

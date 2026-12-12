@@ -1,7 +1,7 @@
 # Stats
 
 What Apranik counts: traffic per inbound, outbound and user, failures by reason,
-routing rule hits and the resolver's work. Counting is on by default; this section
+routing rule hits and the [resolver](../../how-it-works/glossary.md#resolver)'s work. Counting is on by default; this section
 narrows it or turns on the parts that cost extra. The numbers are read through an
 [API](../api/index.md). See [Counters](counters.md) for what each one means.
 
@@ -79,6 +79,6 @@ A UDP destination leaves the live list after this much silence either way.
 <span class="cfg cfg-type">integer</span>
 <span class="cfg cfg-def">Default: <code>1024</code></span>
 
-The most destinations one UDP session lists; the one used longest ago goes first.
+The most destinations one [UDP session](../../how-it-works/glossary.md#udp-session) lists; the one used longest ago goes first.
 
 </div>

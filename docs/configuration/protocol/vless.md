@@ -100,7 +100,7 @@ to 30 bytes of text turned into a version 5 UUID.
 
 ## UDP
 
-- **XUDP**, the default: one stream carries a UDP session's datagrams to every
+- **XUDP**, the default: one stream carries a [UDP session](../../how-it-works/glossary.md#udp-session)'s datagrams to every
   destination. Set by [`muxcool`](../shared/muxcool.md).
 - **Plain UDP**, with `"muxcool": { "udp": { "enabled": false } }`: one stream per
   destination, for servers without Mux.Cool.

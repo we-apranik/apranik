@@ -71,7 +71,7 @@ is busy.
 ## Rule hits
 
 One hit per routing decision on the rule that made it, named by position:
-`routing.rules[0]`, … and `default`. A UDP session decides once per destination.
+`routing.rules[0]`, … and `default`. A [UDP session](../../how-it-works/glossary.md#udp-session) decides once per destination.
 
 ## DNS
 

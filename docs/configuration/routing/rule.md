@@ -54,7 +54,7 @@ address, except to port 22.
 expression, such as `{ "user-agent": "^curl/" }`. Names are lowercase; `:method` and
 `:path` are included. `""` only requires the header to exist.
 
-`sniffed_browser_family` is a guess, empty when the sniffer is unsure.
+`sniffed_browser_family` is a guess, empty when the [sniffer](../../how-it-works/glossary.md#sniffer) is unsure.
 
 ### Domain
 

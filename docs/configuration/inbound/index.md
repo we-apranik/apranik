@@ -1,7 +1,7 @@
 # Inbound
 
 An inbound accepts connections: it listens on an address, runs a
-[transport stack](../transport/index.md) and speaks a proxy protocol.
+[transport stack](../transport/index.md) and speaks a [proxy protocol](../../how-it-works/glossary.md#proxy-protocol).
 
 ## Structure
 
@@ -93,7 +93,7 @@ Only `tcp` is built. `udp` is refused until a datagram proxy protocol exists.
 <span class="cfg cfg-type">list of transports</span>
 <span class="cfg cfg-req">Required</span>
 
-The [transport stack](../transport/index.md): a base transport, then overlays.
+The [transport stack](../transport/index.md): a [base transport](../../how-it-works/glossary.md#base-transport), then overlays.
 
 ### `protocol`
 
@@ -130,7 +130,7 @@ Closes a TCP connection silent both ways for this long. Negative disables it.
 <span class="cfg cfg-type">duration</span>
 <span class="cfg cfg-def">Default: <code>5m</code></span>
 
-Ends a UDP session silent for this long.
+Ends a [UDP session](../../how-it-works/glossary.md#udp-session) silent for this long.
 
 ### `udp_max_datagram_size`
 

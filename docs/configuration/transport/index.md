@@ -1,6 +1,6 @@
 # Transport
 
-A transport stack is the list of layers under a proxy protocol, in an inbound's or
+A transport stack is the list of layers under a [proxy protocol](../../how-it-works/glossary.md#proxy-protocol), in an inbound's or
 outbound's `transport`. The first entry is a **base** transport, which opens the
 connection; each later entry is an **overlay**, which wraps the one before it.
 

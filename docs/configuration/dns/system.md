@@ -1,6 +1,6 @@
 # System DNS
 
-The `system` server asks the operating system's resolver. It is the implicit server when there is no `dns` section. The system reports no TTL, so its answers are kept for 30 seconds.
+The `system` server asks the operating system's [resolver](../../how-it-works/glossary.md#resolver). It is the implicit server when there is no `dns` section. The system reports no TTL, so its answers are kept for 30 seconds.
 
 ## Structure
 

@@ -65,7 +65,7 @@ How UDP behaves as a NAT, in RFC 4787 terms.
 <span class="cfg cfg-type">string</span>
 <span class="cfg cfg-def">Default: <code>endpoint-independent</code></span>
 
-When a UDP session gets a new socket: `endpoint-independent` (one for every
+When a [UDP session](../../how-it-works/glossary.md#udp-session) gets a new socket: `endpoint-independent` (one for every
 destination), `address-dependent` (one per IP) or `address-and-port-dependent`
 (one per IP and port).
 

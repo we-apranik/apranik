@@ -1,6 +1,6 @@
 # Sniffing
 
-The settings of a [`sniff`](action.md#sniff) action, and what each sniffer reports.
+The settings of a [`sniff`](action.md#sniff) action, and what each [sniffer](../../how-it-works/glossary.md#sniffer) reports.
 Sniffing reads the start of a TCP connection; the destination is never rewritten.
 A connection is sniffed at most once.
 

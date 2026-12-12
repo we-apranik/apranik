@@ -1,6 +1,6 @@
 # DNS
 
-The resolver: how Apranik turns a domain into addresses. Every lookup goes through
+The [resolver](../../how-it-works/glossary.md#resolver): how Apranik turns a domain into addresses. Every lookup goes through
 it: freedom reaching a destination, a proxy outbound reaching its server, a DNS
 server reaching its own hostname, and the routing [`resolve`](../routing/action.md#resolve)
 action. Without a `dns` section, the operating system resolves.

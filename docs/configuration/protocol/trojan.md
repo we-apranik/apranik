@@ -91,5 +91,5 @@ The password sent to the server.
 </div>
 
 The client sends its request with the first payload; see
-[Proxy request timing](../shared/proxy-request-timing.md). A UDP session uses one
+[Proxy request timing](../shared/proxy-request-timing.md). A [UDP session](../../how-it-works/glossary.md#udp-session) uses one
 stream for all its destinations.

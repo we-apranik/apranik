@@ -47,4 +47,4 @@ Destination ports that skip the wait. Writing it replaces the default list.
 
 </div>
 
-UDP is not affected: a UDP session sends its request with its first datagram.
+UDP is not affected: a [UDP session](../../how-it-works/glossary.md#udp-session) sends its request with its first datagram.

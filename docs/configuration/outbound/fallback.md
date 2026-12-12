@@ -52,6 +52,6 @@ How members are tested. See [Probe](../shared/probe.md).
 - A connection tries members in list order, skipping those whose last probe failed,
   and uses the first that connects. Members that failed are tried last, not never.
 - When every probe fails, it uses plain list order.
-- A UDP session keeps the member it got first.
+- A [UDP session](../../how-it-works/glossary.md#udp-session) keeps the member it got first.
 - The group carries only the networks every member carries: one TCP-only member
   makes the group TCP-only.
