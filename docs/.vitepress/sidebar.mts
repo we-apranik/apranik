@@ -13,12 +13,12 @@ export const sidebar: DefaultTheme.Sidebar = {
       ],
     },
   ],
-  "/guides/": [
-    { text: "Guides", link: "/guides/" },
-    { text: "Run Trojan over TLS", link: "/guides/trojan-over-tls" },
-    { text: "Run Trojan behind a CDN", link: "/guides/trojan-over-websocket-cdn" },
-    { text: "Run a local proxy", link: "/guides/local-proxy" },
-    { text: "Hide the server name", link: "/guides/hide-the-server-name" },
+  "/scenarios/": [
+    { text: "Scenarios", link: "/scenarios/" },
+    { text: "Run Trojan over TLS", link: "/scenarios/trojan-over-tls" },
+    { text: "Run Trojan behind a CDN", link: "/scenarios/trojan-over-websocket-cdn" },
+    { text: "Run a local proxy", link: "/scenarios/local-proxy" },
+    { text: "Hide the server name", link: "/scenarios/hide-the-server-name" },
   ],
   "/configuration/": [
     {
@@ -151,11 +151,40 @@ export const sidebar: DefaultTheme.Sidebar = {
       ],
     },
   ],
-  "/concepts/": [
-    { text: "Architecture", link: "/concepts/architecture" },
-    { text: "Request lifecycle", link: "/concepts/request-lifecycle" },
-    { text: "Mux.Cool on the wire", link: "/concepts/mux-cool" },
-    { text: "Glossary", link: "/concepts/glossary" },
+  "/how-it-works/": [
+    {
+      text: "Overview",
+      items: [
+        { text: "Architecture", link: "/how-it-works/architecture" },
+        { text: "Request lifecycle", link: "/how-it-works/request-lifecycle" },
+      ],
+    },
+    {
+      text: "Modules and the contract",
+      collapsed: true,
+      items: [
+        { text: "Carriers, addresses and metadata", link: "/how-it-works/carriers-and-addresses" },
+        { text: "Transport kinds", link: "/how-it-works/transport-kinds" },
+        { text: "Proxy kinds", link: "/how-it-works/proxy-kinds" },
+        { text: "Sniffers, DNS servers and APIs", link: "/how-it-works/sniffers-dns-servers-and-apis" },
+        { text: "Modules and the registry", link: "/how-it-works/modules-and-the-registry" },
+        { text: "Shared helper packages", link: "/how-it-works/shared-helper-packages" },
+      ],
+    },
+    {
+      text: "Inside core",
+      collapsed: true,
+      items: [
+        { text: "From config file to running core", link: "/how-it-works/config-to-running-core" },
+        { text: "Core packages", link: "/how-it-works/core-packages" },
+        { text: "UDP design", link: "/how-it-works/udp-design" },
+        { text: "Mux.Cool on the wire", link: "/how-it-works/mux-cool" },
+      ],
+    },
+    {
+      text: "Glossary",
+      items: [{ text: "Glossary", link: "/how-it-works/glossary" }],
+    },
   ],
   "/contribute/": [
     { text: "Contribute", link: "/contribute/" },
@@ -191,8 +220,8 @@ export const sidebar: DefaultTheme.Sidebar = {
 
 export const navigation: DefaultTheme.NavItem[] = [
   { text: "Get started", link: "/get-started/overview", activeMatch: "/get-started/" },
-  { text: "Guides", link: "/guides/", activeMatch: "/guides/" },
+  { text: "How it works", link: "/how-it-works/architecture", activeMatch: "/how-it-works/" },
+  { text: "Scenarios", link: "/scenarios/", activeMatch: "/scenarios/" },
   { text: "Configuration", link: "/configuration/", activeMatch: "/configuration/" },
-  { text: "Concepts", link: "/concepts/architecture", activeMatch: "/concepts/" },
   { text: "Contribute", link: "/contribute/", activeMatch: "/contribute/" },
 ];
