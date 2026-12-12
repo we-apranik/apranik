@@ -15,10 +15,43 @@ export const sidebar: DefaultTheme.Sidebar = {
   ],
   "/scenarios/": [
     { text: "Scenarios", link: "/scenarios/" },
-    { text: "Run Trojan over TLS", link: "/scenarios/trojan-over-tls" },
-    { text: "Run Trojan behind a CDN", link: "/scenarios/trojan-over-websocket-cdn" },
-    { text: "Run a local proxy", link: "/scenarios/local-proxy" },
-    { text: "Hide the server name", link: "/scenarios/hide-the-server-name" },
+    {
+      text: "Basic setups",
+      items: [
+        { text: "Run a local proxy with no server", link: "/scenarios/local-proxy" },
+        { text: "Run Trojan over TLS", link: "/scenarios/trojan-over-tls" },
+        { text: "Run VLESS over TLS", link: "/scenarios/vless-over-tls" },
+      ],
+    },
+    {
+      text: "Getting past blocking",
+      items: [
+        { text: "Run Trojan over WebSocket behind a CDN", link: "/scenarios/trojan-over-websocket-cdn" },
+        { text: "Hide the server name", link: "/scenarios/hide-the-server-name" },
+      ],
+    },
+    {
+      text: "Routing and DNS",
+      items: [
+        { text: "Send Iranian sites direct", link: "/scenarios/split-routing-for-iran" },
+        { text: "Route by the name inside TLS", link: "/scenarios/route-by-tls-name" },
+        { text: "Resolve names through the proxy", link: "/scenarios/dns-through-the-proxy" },
+      ],
+    },
+    {
+      text: "Several servers",
+      items: [
+        { text: "Switch between servers automatically", link: "/scenarios/automatic-failover" },
+        { text: "Choose the server from a dashboard", link: "/scenarios/choose-a-server-by-hand" },
+      ],
+    },
+    {
+      text: "Running a server",
+      items: [
+        { text: "Serve several users and manage them live", link: "/scenarios/several-users" },
+        { text: "Run behind a load balancer", link: "/scenarios/behind-a-load-balancer" },
+      ],
+    },
   ],
   "/configuration/": [
     {
