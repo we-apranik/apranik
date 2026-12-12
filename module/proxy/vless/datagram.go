@@ -68,6 +68,7 @@ func (d *clientDatagram) WriteTo(payload []byte, destination spec.Destination) (
 			return 0, err
 		}
 		message = request
+		d.servedDestination.Store(&destination)
 	} else if served := d.servedDestination.Load(); *served != destination {
 		return 0, fmt.Errorf("%w: it serves %s, not %s", ErrStreamServesAnotherDestination, *served, destination)
 	}
@@ -81,10 +82,7 @@ func (d *clientDatagram) WriteTo(payload []byte, destination spec.Destination) (
 		return 0, err
 	}
 
-	if !d.requestSent {
-		d.requestSent = true
-		d.servedDestination.Store(&destination)
-	}
+	d.requestSent = true
 	return len(payload), nil
 }
 
