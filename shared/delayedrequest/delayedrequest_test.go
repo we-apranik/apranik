@@ -177,3 +177,82 @@ func TestAMaximumDelayOfZeroSendsTheRequestAtOnceWithNoWriteAtAll(t *testing.T) 
 		t.Errorf("after the request = %q, want the payload alone", next)
 	}
 }
+
+type stalledFirstWriteStream struct {
+	net.Conn
+	mutex                  sync.Mutex
+	writesStarted          int
+	firstWriteStarted      chan struct{}
+	releaseFirstWrite      chan struct{}
+	completedWritesInOrder [][]byte
+}
+
+func newStalledFirstWriteStream() *stalledFirstWriteStream {
+	return &stalledFirstWriteStream{firstWriteStarted: make(chan struct{}), releaseFirstWrite: make(chan struct{})}
+}
+
+func (s *stalledFirstWriteStream) Write(p []byte) (int, error) {
+	s.mutex.Lock()
+	s.writesStarted++
+	isFirst := s.writesStarted == 1
+	s.mutex.Unlock()
+	if isFirst {
+		close(s.firstWriteStarted)
+		<-s.releaseFirstWrite
+	}
+	s.mutex.Lock()
+	s.completedWritesInOrder = append(s.completedWritesInOrder, append([]byte(nil), p...))
+	s.mutex.Unlock()
+	return len(p), nil
+}
+
+func (s *stalledFirstWriteStream) CloseWrite() error { return nil }
+
+func (s *stalledFirstWriteStream) Close() error { return nil }
+
+var _ spec.Stream = (*stalledFirstWriteStream)(nil)
+
+func TestAPayloadWrittenWhileTheDelayTimerSendsTheRequestNeverOvertakesIt(t *testing.T) {
+	underlying := newStalledFirstWriteStream()
+	stream := delayedrequest.NewStream(underlying, []byte("REQUEST"), 10*time.Millisecond)
+
+	select {
+	case <-underlying.firstWriteStarted:
+	case <-time.After(time.Second):
+		t.Fatal("the delay timer never sent the request")
+	}
+
+	payloadWritten := make(chan error, 1)
+	go func() {
+		_, err := stream.Write([]byte("payload"))
+		payloadWritten <- err
+	}()
+	time.Sleep(50 * time.Millisecond)
+	close(underlying.releaseFirstWrite)
+
+	select {
+	case err := <-payloadWritten:
+		if err != nil {
+			t.Fatalf("Write = %v", err)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("the payload was never written")
+	}
+
+	deadline := time.Now().Add(time.Second)
+	for time.Now().Before(deadline) {
+		underlying.mutex.Lock()
+		completed := len(underlying.completedWritesInOrder)
+		underlying.mutex.Unlock()
+		if completed == 2 {
+			break
+		}
+		time.Sleep(time.Millisecond)
+	}
+
+	underlying.mutex.Lock()
+	defer underlying.mutex.Unlock()
+	if len(underlying.completedWritesInOrder) != 2 || string(underlying.completedWritesInOrder[0]) != "REQUEST" {
+		t.Errorf("writes in the order they reached the wire = %q, want the request first and then the payload", underlying.completedWritesInOrder)
+	}
+}
