@@ -222,7 +222,7 @@
     <footer class="foot"><div class="wrap">
       <div class="cols">
         <div class="brand"><b>Apranik</b><p>An open-source core that circumvention apps are built on.</p></div>
-        <div><h3>Learn</h3><a :href="withBase('/get-started/overview/')">Overview</a><a :href="withBase('/concepts/architecture/')">Architecture</a><a :href="withBase('/configuration/')">Configuration</a><a :href="withBase('/get-started/faq/')">FAQ</a></div>
+        <div><h3>Learn</h3><a :href="withBase('/get-started/overview/')">Overview</a><a :href="withBase('/how-it-works/architecture/')">Architecture</a><a :href="withBase('/configuration/')">Configuration</a><a :href="withBase('/get-started/faq/')">FAQ</a></div>
         <div><h3>Contribute</h3><a :href="withBase('/contribute/')">Contributing guide</a><a :href="withBase('/contribute/good-first-issues/')">Good first issues</a><a :href="withBase('/get-started/security/')">Report a vulnerability</a></div>
         <div><h3>Trust</h3><a :href="withBase('/get-started/security/')">Security</a><a :href="repositoryUrl + ''">Source code</a><a :href="repositoryUrl + '/blob/main/LICENSE'">License (MPL 2.0)</a>
         </div>
