@@ -18,21 +18,7 @@ New to digital security? Start with the
 English and Persian. It runs in your browser and keeps your answers on the page.
 The steps below are specific to contributing here.
 
-## 1. Create new accounts
-
-Make a new email address and a new GitHub account, from the environment in step 2.
-Reuse nothing from your real accounts.
-
-| Do not | Do |
-| --- | --- |
-| `sarina-tehran-92` | `freebird-4f7k`, made up, nothing about you |
-| Your usual email | A new address, made for this |
-| Your usual photo | No photo |
-| SMS or phone verification | An authenticator app |
-
-Keep the recovery codes offline.
-
-## 2. Use a separate environment
+## 1. Use a separate environment
 
 Use a separate device or browser profile, and never sign in to your real accounts
 in it. [Tails](https://tails.net/) is built for this.
@@ -40,6 +26,7 @@ in it. [Tails](https://tails.net/) is built for this.
 | Do not | Do |
 | --- | --- |
 | Open GitHub in the browser where you read your own email | Use Tails or a separate profile |
+| Use the same internet connection you use for your real accounts | Use Tails (it goes through Tor) or a VPN you trust |
 
 A separate Firefox profile is the minimum:
 
@@ -48,33 +35,33 @@ firefox -CreateProfile apranik-contribution
 firefox -P apranik-contribution --no-remote
 ```
 
-## 3. Configure git
+A profile does not hide your IP address. GitHub records it when you sign up and
+on every push, so use Tor or a VPN for the whole session. GitHub sometimes flags
+sign-ups from Tor, so create the account once, carefully, and keep the recovery
+codes.
 
-Set the identity in the repository, not globally, and commit in UTC.
+## 2. Create new accounts
+
+Make a new email address and a new GitHub account, from the environment in step 1.
+Reuse nothing from your real accounts.
 
 | Do not | Do |
 | --- | --- |
-| `git config --global` | `git config` inside the repository |
-| `git commit` | `TZ=UTC git commit` |
+| `alex-tehran-92` | `freebird-4f7k`, made up, nothing about you |
+| Your usual email | A new address, made for this |
+| Your usual photo | No photo |
+| SMS or phone verification | An authenticator app |
 
-```sh
-git config user.name  "freebird-4f7k"
-git config user.email "your-new-address@example.org"
-TZ=UTC git commit
-git log -1 --format=fuller   # check before you push
-```
+Keep the recovery codes offline.
 
-[GitHub's guide to the commit email address](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address)
-covers the rest.
-
-## 4. Create new keys
+## 3. Create new keys
 
 Make an SSH key, and a GPG key if you sign commits, for this identity only.
 
 | Do not | Do |
 | --- | --- |
 | Add the key your servers accept to GitHub | Make a new key for this identity |
-| Keep the default comment, `sarina@laptop` | Set your own comment, `freebird-4f7k` |
+| Keep the default comment, `alex@laptop` | Set your own comment, `freebird-4f7k` |
 
 ```sh
 ssh-keygen -t ed25519 -C "freebird-4f7k" -f ~/.ssh/apranik_contribution
@@ -100,7 +87,51 @@ The first shows what anyone can read about the account. If the second prints a
 line, that server accepts the key, so the key must not be on your GitHub account.
 :::
 
-## 5. Keep the identity separate
+## 4. Configure git
+
+Set the identity in the repository, not globally, and commit in UTC.
+
+| Do not | Do |
+| --- | --- |
+| `git config --global` | `git config` inside the repository |
+| `git commit` | `TZ=UTC git commit` |
+
+```sh
+git config user.name  "freebird-4f7k"
+git config user.email "your-new-address@example.org"
+TZ=UTC git commit
+git log -1 --format=fuller   # check before you push
+```
+
+Instead of a separate mailbox, you can use the private address GitHub gives you
+(`ID+username@users.noreply.github.com`). Turn on "Keep my email addresses
+private" and "Block command line pushes that expose my email" in your GitHub
+email settings.
+
+[GitHub's guide to the commit email address](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address)
+covers the rest.
+
+## 5. Review what you share
+
+Remove paths, usernames and IP addresses from logs, screenshots and files.
+
+| Do not | Do |
+| --- | --- |
+| `/home/alex/work/config.json` | `/home/user/work/config.json` |
+| `dial tcp 198.51.100.7:443` | `dial tcp 203.0.113.1:443` |
+| A screenshot showing your prompt | A cropped screenshot |
+
+```sh
+sed -E 's#/(home|Users)/[^/ ]+#/\1/user#g; s#[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+#203.0.113.1#g' log.txt > log-clean.txt
+exiftool -all= -overwrite_original screenshot.png   # removes the metadata from an image
+```
+
+The `sed` line is a starting point. It does not catch Windows paths
+(`C:\Users\name`), IPv6 addresses or your computer's hostname, so read the result
+before you share it. Without `-overwrite_original`, `exiftool` keeps a
+`screenshot.png_original` copy that still has the metadata.
+
+## 6. Keep the identity separate
 
 Do not discuss your contributions with anyone who knows your real identity, or on
 social media.
@@ -109,17 +140,18 @@ social media.
 | --- | --- |
 | "I sent a fix to Apranik last night." | Say nothing about it |
 
-## 6. Review what you share
+## 7. If your identity leaks
 
-Remove paths, usernames and IP addresses from logs, screenshots and files.
+If you think your real identity is now linked to the account:
+
+1. Stop using the account and the environment from step 1.
+2. Assume everything already published stays public. Deleting an account does not
+   remove copies, forks or the git history.
+3. Tell the maintainers, from a new identity, so they can decide whether to remove
+   content or rewrite history.
+4. Do not try to scrub the history yourself. A force-push does not remove what
+   others have already cloned.
 
 | Do not | Do |
 | --- | --- |
-| `/home/sarina/work/config.json` | `/home/user/work/config.json` |
-| `dial tcp 198.51.100.7:443` | `dial tcp 203.0.113.1:443` |
-| A screenshot showing your prompt | A cropped screenshot |
-
-```sh
-sed -E 's#/home/[^/ ]+#/home/user#g; s#[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+#203.0.113.1#g' log.txt > log-clean.txt
-exiftool -all= screenshot.png   # removes the metadata from an image
-```
+| Delete the repository or account in a hurry | Stop, then tell the maintainers |
