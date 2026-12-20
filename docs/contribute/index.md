@@ -9,12 +9,13 @@ contribute under a pseudonym, and the steps to do it safely are in
 ## Setup
 
 You need Go (the version in `go.mod`, currently `go 1.27`) and nothing else.
-The one third-party dependency, uTLS, is fetched by `go build`; adding another
-needs a written justification in its pull request, as uTLS has.
+The two dependencies, uTLS and `golang.org/x/net`, are fetched by `go build`;
+adding another needs a written justification in its pull request, as each of
+them has.
 
 ```sh
 git clone https://github.com/we-apranik/apranik.git
-cd Apranik
+cd apranik
 go build ./...
 go test -race ./...
 ```
