@@ -9,6 +9,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/instrument-sans";
 import HomePage from "./HomePage.vue";
+import ContributeDoors from "./ContributeDoors.vue";
 import "./style.css";
 
 // On a phone a diagram fits the page; a tap opens it at a readable size, to
@@ -57,5 +58,6 @@ export default {
   enhanceApp({ app }) {
     enhanceAppWithTabs(app);
     app.component("HomePage", HomePage);
+    app.component("ContributeDoors", ContributeDoors);
   },
 } satisfies Theme;

@@ -651,3 +651,32 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .VPNavBarTitle .title { font-size: 15px; }
   .VPSidebarItem .text { font-size: 13px; }
 }
+
+/* contribute: the two paths */
+.ap-doors section{display:flex;align-items:center;min-height:calc(100svh - var(--vp-nav-height));padding:56px 0 72px}
+.ap-doors .wrap{width:100%;max-width:1040px}
+.ap-doors .eyebrow{margin:0 0 14px;font:500 13px var(--ap-head);letter-spacing:.08em;text-transform:uppercase;color:var(--ap-green)}
+.ap-doors h1{font-size:clamp(30px,4.4vw,52px);letter-spacing:-.035em}
+.ap-doors .doors{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.ap-doors .door{display:flex;flex-direction:column;padding:36px 34px 30px;border:1px solid var(--ap-line);border-radius:18px;background:var(--ap-card);text-decoration:none;color:var(--ap-ink2);transition:border-color .2s,background-color .2s,transform .2s}
+.ap-doors .door:hover,.ap-doors .door:focus-visible{border-color:var(--ap-green);background:var(--ap-green-w);transform:translateY(-2px)}
+.ap-doors .ic{width:44px;height:44px;border-radius:12px;background:var(--ap-green-w);display:grid;place-items:center;flex:none}
+.ap-doors .door .ic{margin-bottom:22px}
+.ap-doors .door:hover .ic,.ap-doors .door:focus-visible .ic{background:var(--ap-card)}
+.ap-doors .ic svg{width:22px;height:22px;stroke:var(--ap-green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ap-doors .door h2{font-size:clamp(24px,2.8vw,32px)}
+.ap-doors .door p{margin:12px 0 0;font-size:16px;line-height:1.55}
+.ap-doors .door .for{margin-top:auto;padding-top:20px;font-size:14px}
+.ap-doors .door .for b{margin-right:6px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:var(--ap-ink)}
+.ap-doors .door .go{margin-top:22px;padding-top:18px;border-top:1px solid var(--ap-line);font:500 15px var(--ap-head);color:var(--ap-green)}
+.ap-doors .door .go i{display:inline-block;font-style:normal;transition:transform .2s}
+.ap-doors .door:hover .go i,.ap-doors .door:focus-visible .go i{transform:translateX(4px)}
+.ap-doors .safety{display:flex;align-items:center;gap:16px;margin-top:24px;padding:18px 22px;border:1px solid var(--ap-line);border-radius:14px;text-decoration:none;color:var(--ap-ink2);font-size:15px;line-height:1.5;transition:border-color .2s}
+.ap-doors .safety:hover,.ap-doors .safety:focus-visible{border-color:var(--ap-green)}
+.ap-doors .safety .ic{width:36px;height:36px;border-radius:10px}
+.ap-doors .safety .ic svg{width:18px;height:18px}
+.ap-doors .safety span{flex:1}
+.ap-doors .safety b{display:block;font-weight:500;color:var(--ap-ink)}
+.ap-doors .safety i{font-style:normal;font-size:20px;color:var(--ap-green)}
+@media(max-width:820px){.ap-doors section{display:block;min-height:0;padding:36px 0 56px}.ap-doors .doors{grid-template-columns:1fr;gap:16px;margin-top:28px}.ap-doors .door{padding:26px 22px 22px}.ap-doors .safety{padding:16px}}
+@media(prefers-reduced-motion:reduce){.ap-doors .door,.ap-doors .door .go i{transition:none}.ap-doors .door:hover,.ap-doors .door:focus-visible,.ap-doors .door:hover .go i,.ap-doors .door:focus-visible .go i{transform:none}}
