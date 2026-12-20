@@ -10,8 +10,9 @@ permanent and public. Decide before your first commit. Not contributing is a
 valid choice.
 :::
 
-Security comes from doing, not just knowing. Do each step before your first
-commit.
+Security comes from doing, not just knowing. Do steps 1 to 4 before your first
+commit. Steps 5 and 6 apply every time you share something, and step 7 is for if
+something goes wrong.
 
 New to digital security? Start with the
 [RaazNet Digital Security Checklist](https://checklist.raaznet.com/en/), in
