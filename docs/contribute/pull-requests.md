@@ -12,6 +12,19 @@ description: "What a pull request to Apranik should contain: one change, clean c
   cannot recover from the code.
 - No new dependency without a written justification.
 
+## Review
+
+A maintainer reads every pull request, and nothing is merged without that. They
+may ask for changes; answer in the pull request. There is no fixed response time:
+Apranik has few maintainers.
+
+Where things go:
+
+- **A bug, a feature request or a question:** a [GitHub issue](https://github.com/we-apranik/apranik/issues).
+  Open one before a change larger than a fix, and always before a change to `spec/`.
+- **A change you have written:** a pull request, linked to its issue.
+- **A security problem:** never public; see the [security page](../get-started/security.md).
+
 ## Security-sensitive areas
 
 Flag these for careful review:
