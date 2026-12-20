@@ -1,7 +1,9 @@
 # Architecture
 
 Apranik is a few layers. Each one imports only the layers below it, and the
-bottom layer, `spec`, imports nothing from the project.
+bottom layer, `spec`, imports nothing from the project. Terms such as module,
+carrier, overlay transport and proxy protocol are defined in the
+[glossary](glossary.md).
 
 [![Layers and import direction: cmd/apranik imports config, config imports core, core's registry names the modules, modules may import shared helper packages, and everything implements or uses spec. Every layer imports spec directly; spec imports nothing from the project. Modules also use config/types for shared JSON values.](../assets/diagrams/architecture-overview.excalidraw.svg)](../assets/diagrams/architecture-overview.excalidraw.svg)
 
@@ -24,9 +26,9 @@ module contract, one package split into a file per group (`doc.go` lists
 them). It holds interfaces, sentinel errors and value types with their
 constructors, and no state. Its groups, one page each:
 
-- [Carriers, addresses and metadata](carriers-and-addresses.md)
-- [Transport kinds](transport-kinds.md), and how a stack is composed
-- [Proxy kinds](proxy-kinds.md)
+- [Carriers, addresses and metadata](carriers-and-addresses.md): what layers hand each other, a [stream or a datagram](glossary.md#carrier)
+- [Transport kinds](transport-kinds.md), and how a stack is composed: a [base transport](glossary.md#base-transport) makes a connection, an [overlay transport](glossary.md#overlay-transport) wraps one
+- [Proxy kinds](proxy-kinds.md): the three shapes a [proxy protocol](glossary.md#proxy-protocol) can take, by the carrier it reads and the one it returns
 - [Sniffers, DNS servers and APIs](sniffers-dns-servers-and-apis.md)
 - [Modules and the registry](modules-and-the-registry.md)
 - [Shared helper packages](shared-helper-packages.md)
