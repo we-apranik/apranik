@@ -27,6 +27,53 @@ has its own page.
 
 </div>
 
+## Example
+
+A client: a local proxy on `127.0.0.1:1080` that sends private addresses direct
+and everything else to a Trojan server over TLS.
+
+```json
+{
+  "version": 1,
+  "log": { "level": "info", "outputs": [{ "type": "stderr" }] },
+  "inbounds": [
+    {
+      "tag": "local",
+      "listen": "127.0.0.1",
+      "port": 1080,
+      "network": "tcp",
+      "transport": [{ "type": "tcp" }],
+      "protocol": {
+        "type": "mixed",
+        "settings": { "socks5": {}, "http": {} }
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "proxy",
+      "server": "proxy.example.com",
+      "server_port": 443,
+      "transport": [{ "type": "tcp" }, { "type": "tls" }],
+      "protocol": { "type": "trojan", "settings": { "password": "change me" } }
+    },
+    { "tag": "direct", "protocol": { "type": "freedom" } }
+  ],
+  "routing": {
+    "rules": [
+      {
+        "match": { "ip_is_private": true },
+        "action": { "type": "route", "settings": { "outbound": "direct" } }
+      }
+    ],
+    "default_action": { "type": "route", "settings": { "outbound": "proxy" } }
+  }
+}
+```
+
+Every key it leaves out takes its default. The server side, names, datasets and
+DNS are in the [scenarios](../scenarios/index.md).
+
 <div class="cfg-fields">
 
 ## Fields
