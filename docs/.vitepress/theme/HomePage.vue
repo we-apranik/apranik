@@ -61,7 +61,7 @@
           <g class="lnode ppl" data-step="5"><circle cx="63.8" cy="243.4" r="19"/><text x="63.8" y="243.4" class="num" text-anchor="middle" dominant-baseline="central">6</text></g>
           <g class="lnode ppl" data-step="6"><circle cx="92.7" cy="116.5" r="19"/><text x="92.7" y="116.5" class="num" text-anchor="middle" dominant-baseline="central">7</text></g>
           <text class="llabel" x="294.2" y="384.8" text-anchor="middle">Apranik</text>
-          <text class="lcenter" x="210" y="199" text-anchor="middle">Censors adapt.</text><text class="lcenter" x="210" y="221" text-anchor="middle">So do we.</text>
+          <text class="lcenter" x="210" y="199" text-anchor="middle">Censors adapt.</text><text class="lcenter" x="210" y="221" text-anchor="middle">So we must.</text>
           </svg>
         </div>
       </div>
