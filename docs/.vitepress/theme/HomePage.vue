@@ -160,13 +160,13 @@
       <div class="roles">
         <div>
           <h3>Build with Apranik</h3>
-          <a :href="withBase('/contribute/')"><span><b>Researcher</b>Found a new way through? Add it as a module and let clients and panels pick it up.</span><i aria-hidden="true">→</i></a>
-          <a :href="withBase('/contribute/')"><span><b>Core contributor</b>Help build and review the core.</span><i aria-hidden="true">→</i></a>
+          <a :href="withBase('/contribute/build-with/')"><span><b>Researcher</b>Found a new way through? Add it as a module and let clients and panels pick it up.</span><i aria-hidden="true">→</i></a>
+          <a :href="withBase('/contribute/build-with/')"><span><b>Core contributor</b>Help build and review the core.</span><i aria-hidden="true">→</i></a>
         </div>
         <div>
           <h3>Build on Apranik</h3>
-          <a :href="withBase('/configuration/')"><span><b>Client developer</b>Build your client on the core. New methods arrive with each release.</span><i aria-hidden="true">→</i></a>
-          <a :href="withBase('/configuration/')"><span><b>Panel developer</b>Build your server panel on the core, with the same benefit.</span><i aria-hidden="true">→</i></a>
+          <a :href="withBase('/contribute/build-on/')"><span><b>Client developer</b>Build your client on the core. New methods arrive with each release.</span><i aria-hidden="true">→</i></a>
+          <a :href="withBase('/contribute/build-on/')"><span><b>Panel developer</b>Build your server panel on the core, with the same benefit.</span><i aria-hidden="true">→</i></a>
         </div>
       </div>
     </div></section>
@@ -223,7 +223,7 @@
       <div class="cols">
         <div class="brand"><b>Apranik</b><p>An open-source core that circumvention apps are built on.</p></div>
         <div><h3>Learn</h3><a :href="withBase('/get-started/overview/')">Overview</a><a :href="withBase('/how-it-works/architecture/')">Architecture</a><a :href="withBase('/configuration/')">Configuration</a><a :href="withBase('/get-started/faq/')">FAQ</a></div>
-        <div><h3>Contribute</h3><a :href="withBase('/contribute/')">Contributing guide</a><a :href="withBase('/contribute/good-first-issues/')">Good first issues</a><a :href="withBase('/get-started/security/')">Report a vulnerability</a></div>
+        <div><h3>Contribute</h3><a :href="withBase('/contribute/')">Contributing guide</a><a :href="withBase('/contribute/build-with/good-first-issues/')">Good first issues</a><a :href="withBase('/get-started/security/')">Report a vulnerability</a></div>
         <div><h3>Trust</h3><a :href="withBase('/get-started/security/')">Security</a><a :href="repositoryUrl + ''">Source code</a><a :href="repositoryUrl + '/blob/main/LICENSE'">License (MPL 2.0)</a>
         </div>
       </div>
