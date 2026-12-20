@@ -16,6 +16,12 @@ Apranik was a Sasanian commander who fought the Arab invasion of Persia (Iran) i
 
 It's built around adding new methods as separate modules, so a researcher can contribute one without learning the whole project, and a maintainer can review it on its own.
 
+## Can I use it today?
+
+Not as an end user. There is no release yet, so you build the `apranik` binary
+from source, and the config file and command line can still change.
+[Install and run](install.md) shows how.
+
 ## Is it free, and who can use it?
 
 It's free to use and free to adapt, and any community can adapt it to the censorship it faces, wherever it is. It is released under the [Mozilla Public License 2.0](https://github.com/we-apranik/apranik/blob/main/LICENSE).
@@ -38,5 +44,5 @@ Apranik is built for a moving target. Censors keep blocking what works, so no si
 
 ## How do I report a security issue?
 
-Report it privately, and please don't post it publicly. The [security page](security.md) has the GitHub reporting link and an email address.
+Report it privately, and please don't post it publicly. The [security page](security.md) has the email address and says what to include.
 
