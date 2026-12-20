@@ -28,7 +28,7 @@ It's free to use and free to adapt, and any community can adapt it to the censor
 
 ## How do I add a new method?
 
-Write it as a module, test it on its own, and send it for review. Every change is reviewed before it ships. The [contributing guide](../contribute/index.md) walks through it.
+Write it as a module, test it on its own, and send it for review. Every change is reviewed before it ships. The [contributing guide](../contribute/build-with/index.md) walks through it.
 
 ## Is it safe to use?
 

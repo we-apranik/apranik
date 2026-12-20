@@ -44,5 +44,5 @@ ClientHello, and `golang.org/x/net`, for DNS messages and the Clash API's WebSoc
 ## Next
 
 - [Install and run](install.md) and write a [first configuration](first-configuration.md).
-- Building a client app or server panel? [Integrate Apranik](../contribute/integrate.md).
+- Building a client app or server panel? [Build on Apranik](../contribute/build-on/index.md).
 - [Architecture](../how-it-works/architecture.md): how the pieces fit.

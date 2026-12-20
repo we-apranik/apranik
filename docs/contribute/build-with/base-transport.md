@@ -22,7 +22,7 @@ Steps:
    `spec.StreamDialer` and a `spec.StreamListener`.
 3. **Streams.** Returned streams must satisfy `spec.Stream`. If yours cannot
    half-close, `CloseWrite` returns `spec.ErrNoHalfClose`.
-4. **Resolution.** A [base transport](../how-it-works/glossary.md#base-transport) is the only layer allowed to resolve a domain
+4. **Resolution.** A [base transport](../../how-it-works/glossary.md#base-transport) is the only layer allowed to resolve a domain
    `Destination`. Do not resolve earlier, and do not resolve anything but your own
    target.
 5. **Binding.** `NewStreamListener` binds immediately, so a port conflict fails at

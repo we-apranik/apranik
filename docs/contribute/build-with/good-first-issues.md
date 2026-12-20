@@ -168,7 +168,7 @@ tells the whole story.
 ## 11. A live API reference for the Clash API
 
 **Description.** The Clash API is documented by hand in
-[its page](../configuration/api/clash.md): tables and prose, with no schemas and no way to
+[its page](../../configuration/api/clash.md): tables and prose, with no schemas and no way to
 try a request. Add an OpenAPI 3.1 description of it and a UI that can call a running core,
 such as Swagger UI, Scalar or RapiDoc (Redoc's free version cannot send requests).
 

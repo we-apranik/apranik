@@ -58,4 +58,4 @@ A TTL cache in a `shared/lru` bounded by entries (default 4096, PROVISIONAL).
 - Names only at debug level. Bound everything: cache entries, CNAME length, flights per key.
 - A new DNS rule field is a field in the shared match grammar, with a case in `compileNameMatch` and a clear refusal (`errNonDomainField`) otherwise.
 - `intercept_dns`, fake-IP, DoQ/DoH3, an answer filter, `query_type` and TCP retry are open: a design decision.
-- Tests cover cache, serve-stale, flights, stats and messages; `resolver_bench_test.go` covers the hot path (see the [performance guide](../contribute/performance.md)).
+- Tests cover cache, serve-stale, flights, stats and messages; `resolver_bench_test.go` covers the hot path (see the [performance guide](../contribute/build-with/performance.md)).

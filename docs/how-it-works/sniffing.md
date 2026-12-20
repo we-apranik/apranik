@@ -47,5 +47,5 @@ The deadline is cleared on return. A sniffer only trims what it reads.
 - Consume nothing: the relay replays what was peeked.
 - A read deadline is the only bound; the buffer is 16 KiB.
 - `peekable` serves sniffing and the fallback: keep both test sets passing.
-- The first-bytes path is hot: read the [performance guide](../contribute/performance.md) and quote benchmarks.
+- The first-bytes path is hot: read the [performance guide](../contribute/build-with/performance.md) and quote benchmarks.
 - UDP sniffing would be a new informant behaviour: the owner decides.

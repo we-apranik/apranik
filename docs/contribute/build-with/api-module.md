@@ -1,6 +1,6 @@
 # Add an API module
 
-An API lets another program read and drive a running Apranik; see [APIs](../configuration/api/index.md).
+An API lets another program read and drive a running Apranik; see [APIs](../../configuration/api/index.md).
 The module value implements `spec.APIModule` (settings, `Info`, `NewAPIServer()`), and the
 server it builds implements `spec.APIServer`:
 

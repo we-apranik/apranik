@@ -16,7 +16,7 @@ Rules that keep pages rendering the same on GitHub and on the site:
 - every diagram is an Excalidraw drawing; no Mermaid or other diagram syntax;
 - callouts use GitHub alert syntax (`> [!NOTE]`, `> [!WARNING]`);
 - tabs are `:::tabs` with a `== Label` line per tab, closed by `:::`;
-- links to other pages are relative (`[Architecture](../how-it-works/architecture.md)`);
+- links to other pages are relative (`[Architecture](../../how-it-works/architecture.md)`);
 - one H1 per page.
 
 ## JSON examples

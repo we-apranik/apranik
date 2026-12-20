@@ -45,6 +45,6 @@ Failing to open or send on the outbound is the outbound's loss, counted there (`
 - A datagram that cannot be routed or sent is dropped alone.
 - Every drop is counted once with a fixed reason, never per user.
 - No allocation per read or datagram: pool buffers.
-- Read the [performance guide](../contribute/performance.md) and quote benchmarks before and after.
+- Read the [performance guide](../contribute/build-with/performance.md) and quote benchmarks before and after.
 - A new way to lose a datagram is a new reason in `core/stats` and a row above.
 - Keep the half-close and cancellation tests in `stream_test.go` passing; `datagram_test.go` and `datagram_stats_test.go` cover datagrams.
