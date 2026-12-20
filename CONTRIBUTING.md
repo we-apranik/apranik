@@ -5,14 +5,14 @@
 >
 > Where circumvention is illegal, contributing can put you at risk. You can
 > contribute under a pseudonym, and the steps to do it safely are in
-> [Contribute safely](https://we-apranik.github.io/apranik/contribute/safety/).
+> [Contribute safely](https://we-apranik.github.io/apranik/contribute/build-with/safety/).
 > Do them before your first commit.
 
 ## Get started
 
 Thank you for helping. The full guide is on the docs site:
 **[we-apranik.github.io/apranik/contribute](https://we-apranik.github.io/apranik/contribute/)**.
-It starts with [your first module](https://we-apranik.github.io/apranik/contribute/first-module/),
+It starts with [your first module](https://we-apranik.github.io/apranik/contribute/build-with/first-module/),
 a sniffer from an empty folder to a working rule.
 
 ## The short version
