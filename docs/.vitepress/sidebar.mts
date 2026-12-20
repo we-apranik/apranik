@@ -8,6 +8,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: "What is Apranik", link: "/get-started/overview" },
         { text: "Install and run", link: "/get-started/install" },
         { text: "First configuration", link: "/get-started/first-configuration" },
+        { text: "Integrate Apranik", link: "/get-started/integrate" },
         { text: "FAQ", link: "/get-started/faq" },
         { text: "Security", link: "/get-started/security" },
       ],
@@ -270,7 +271,7 @@ export const sidebar: DefaultTheme.Sidebar = {
 };
 
 export const navigation: DefaultTheme.NavItem[] = [
-  { text: "Get started", link: "/get-started/overview", activeMatch: "/get-started/" },
+  { text: "Get started", link: "/get-started/install", activeMatch: "/get-started/" },
   { text: "How it works", link: "/how-it-works/architecture", activeMatch: "/how-it-works/" },
   { text: "Scenarios", link: "/scenarios/", activeMatch: "/scenarios/" },
   { text: "Configuration", link: "/configuration/", activeMatch: "/configuration/" },
