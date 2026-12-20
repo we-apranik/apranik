@@ -63,5 +63,5 @@ description: "What Apranik's terms mean: carrier, base and overlay transport, pr
 | <span id="udp-session"></span>**UDP session** | One client's UDP flow, such as one SOCKS5 association: `core/net/udp/session`. |
 | <span id="underlying-stream"></span>**Underlying stream** | The stream a layer is handed by the layer below it, as in `WrapServerStream(ctx, underlyingStream, transport)` or `AcceptStream(ctx, underlyingStream)`. |
 | <span id="user"></span>**User** | One person who may use an inbound: a name and the credentials its protocol needs. Users belong to an inbound, are written in its protocol's `users`, and can change while it runs. Statistics are kept by name across inbounds. |
-| <span id="utls"></span>**uTLS** | The library (`github.com/refraction-networking/utls`) that sends a copy of a real browser's ClientHello; Apranik's one dependency. |
+| <span id="utls"></span>**uTLS** | The library (`github.com/refraction-networking/utls`) that sends a copy of a real browser's ClientHello; one of Apranik's two dependencies (the other is `golang.org/x/net`). |
 | <span id="xudp"></span>**XUDP** | Mux.Cool's UDP form in which every datagram names its address, so one sub-connection carries UDP for many destinations and replies name their source. Xray's and sing-box's clients send most UDP this way. `muxcool.DatagramOptions{XUDP: true}`. |
