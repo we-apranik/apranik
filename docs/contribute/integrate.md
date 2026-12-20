@@ -1,5 +1,5 @@
 ---
-description: "How a client app or server panel embeds Apranik: what it provides, what the app must do, and the steps from build to control."
+description: "How a client app or server panel embeds Apranik, from building the binary to controlling it while it runs."
 ---
 
 # Integrate Apranik
@@ -13,23 +13,10 @@ There is no release yet. The command line, the config file format and the Clash 
 can still change, so build a specific commit and test an upgrade before shipping it.
 :::
 
-## What the app still does
-
-Know this first, before deciding whether Apranik fits your app.
-
-| Your app needs | Apranik today |
-| --- | --- |
-| A system-wide VPN (Android `VpnService`, a TUN device) | Not built. Apranik listens on a local SOCKS5 and HTTP port (`mixed`). A TUN layer in your app, or in another tool, has to feed that port. |
-| To import a share link or a subscription (`vless://…`) | Not read. Apranik reads only its [JSON config file](../configuration/index.md); your app converts links to it. |
-| A user interface | None. Apranik has no GUI. |
-| To run as a child process | Works where the platform lets an app start one. iOS does not; there the Go packages are the only way in, and they are not documented as a stable interface yet. |
-| Per-user traffic totals, for quotas | Counted inside, not yet readable over the API. `GET /connections` shows each live connection's user and bytes. |
-| Users that survive a restart | Users added through the API are not saved. Your panel keeps them and writes them to the config file. |
-
 ## 1. Build and ship
 
 Build the binary for each platform you ship: `go build -o apranik ./cmd/apranik`,
-with `GOOS` and `GOARCH` set. [Install and run](install.md) lists which platforms
+with `GOOS` and `GOARCH` set. [Install and run](../get-started/install.md) lists which platforms
 build and which are tested. Pin the commit; `apranik version` prints it.
 
 ## 2. Generate the config
@@ -106,5 +93,5 @@ wrote, and use `min_core` to refuse an old binary.
 ## Other ways in
 
 The Go packages can be used as a library, but the binary and its config file are
-the main interface. To add a protocol or transport to Apranik instead, start from
-[Contribute](../contribute/index.md).
+the main interface. To add a protocol or transport to Apranik instead, see
+[where to go next](index.md#where-to-go-next).

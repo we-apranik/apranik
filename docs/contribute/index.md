@@ -64,6 +64,7 @@ issue before you write it.
 
 - New here: [your first module](first-module.md), a [sniffer](../how-it-works/glossary.md#sniffer) from empty folder to a working rule.
 - Add a module: [base stream transport](base-transport.md), [overlay transport](overlay-transport.md), [proxy protocol](proxy-protocol.md), [sniffer](sniffer.md), [DNS server](dns-server.md) or [API module](api-module.md).
+- Build a client app or server panel on Apranik: [integrate it](integrate.md).
 - [Tests](tests.md) and [pull requests](pull-requests.md): what a change should contain, and the areas that need careful review.
 - [Practices](practices.md) and [performance](performance.md): how the code is written.
 - [Good first issues](good-first-issues.md).
