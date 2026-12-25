@@ -194,7 +194,11 @@ func (h *Handler) HandleStream(ctx context.Context, clientStream spec.Stream, me
 		}
 	}()
 
-	h.logger.Debug("Relaying stream", "inbound", metadata.InboundTag, "outbound", decision.Outbound.Tag(), "rule", decision.Rule)
+	relayingFields := []any{"inbound", metadata.InboundTag, "outbound", decision.Outbound.Tag(), "rule", decision.Rule}
+	if metadata.Sniffed != nil {
+		relayingFields = append(relayingFields, "sniffed_protocol", metadata.Sniffed.Protocol, "sniffed_domain", metadata.Sniffed.Domain)
+	}
+	h.logger.Debug("Relaying stream", relayingFields...)
 	relayErr := relay.Stream(relayContext, clientStream, outboundStream, h.streamIdleTimeout, counters, connection.Bytes())
 	switch {
 	case errors.Is(relayErr, relay.ErrStreamIdle):
