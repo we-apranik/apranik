@@ -281,7 +281,7 @@ func TestModuleFillsOneShapeOnly(t *testing.T) {
 	if _, ok := m.(interface {
 		SetAssociateSocket(spec.UDPAssociateSocketFunc)
 	}); ok {
-		t.Error("socks5.Proxy accepts a UDP associate socket unconditionally; that belongs on the server, granted through UDPAssociateHandler")
+		t.Error("socks5.Proxy accepts a UDP associate socket unconditionally; that belongs on the server, granted through UDPAssociateServer")
 	}
 }
 
@@ -435,14 +435,14 @@ func TestUDPAssociate(t *testing.T) {
 		t.Fatalf("NewStreamServer: %v", err)
 	}
 
-	associateHandler, ok := srv.(interface {
+	associateServer, ok := srv.(interface {
 		SetAssociateSocket(spec.UDPAssociateSocketFunc)
 		Associate(ctx context.Context, c spec.Stream, m spec.Metadata) (spec.Datagram, error)
 	})
 	if !ok {
 		t.Fatal("the socks5 server does not accept an associate socket, so ASSOCIATE can never work")
 	}
-	associateHandler.SetAssociateSocket(localAssociateSocket(t))
+	associateServer.SetAssociateSocket(localAssociateSocket(t))
 
 	results := make(chan accepted, 1)
 	go func() {
@@ -477,7 +477,7 @@ func TestUDPAssociate(t *testing.T) {
 	}
 	continues := make(chan continued, 1)
 	go func() {
-		session, err := associateHandler.Associate(context.Background(), serverSide, first.meta)
+		session, err := associateServer.Associate(context.Background(), serverSide, first.meta)
 		continues <- continued{session, err}
 	}()
 

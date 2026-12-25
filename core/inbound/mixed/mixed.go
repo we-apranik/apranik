@@ -37,7 +37,7 @@ type streamServer struct {
 	firstByteTimeout time.Duration
 }
 
-var _ spec.UDPAssociateHandler = (*streamServer)(nil)
+var _ spec.UDPAssociateServer = (*streamServer)(nil)
 
 func (s *streamServer) AcceptStream(ctx context.Context, underlyingStream spec.Stream) (spec.Stream, spec.Metadata, error) {
 	peekableStream := peekable.NewStream(underlyingStream)
@@ -55,17 +55,17 @@ func (s *streamServer) AcceptStream(ctx context.Context, underlyingStream spec.S
 }
 
 func (s *streamServer) SetAssociateSocket(socket spec.UDPAssociateSocketFunc) {
-	if associateHandler, ok := s.socks5Server.(spec.UDPAssociateHandler); ok {
-		associateHandler.SetAssociateSocket(socket)
+	if associateServer, ok := s.socks5Server.(spec.UDPAssociateServer); ok {
+		associateServer.SetAssociateSocket(socket)
 	}
 }
 
 var errSOCKS5HasNoAssociate = errors.New("mixed: the socks5 server does not implement UDP ASSOCIATE")
 
 func (s *streamServer) Associate(ctx context.Context, controlStream spec.Stream, metadata spec.Metadata) (spec.Datagram, error) {
-	associateHandler, ok := s.socks5Server.(spec.UDPAssociateHandler)
+	associateServer, ok := s.socks5Server.(spec.UDPAssociateServer)
 	if !ok {
 		return nil, errSOCKS5HasNoAssociate
 	}
-	return associateHandler.Associate(ctx, controlStream, metadata)
+	return associateServer.Associate(ctx, controlStream, metadata)
 }

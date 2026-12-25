@@ -143,8 +143,8 @@ func (i *streamInbound) Activate(ctx context.Context, handler component.TrafficH
 
 	// Only when there is a socket to grant: otherwise a proxy handed one that
 	// always fails would answer with a general failure instead of X'07'.
-	if associateHandler, ok := i.proxyServer.(spec.UDPAssociateHandler); ok && i.udpAssociateSocket != nil {
-		associateHandler.SetAssociateSocket(i.associateSocketWithinLimit(i.udpAssociateSocket))
+	if associateServer, ok := i.proxyServer.(spec.UDPAssociateServer); ok && i.udpAssociateSocket != nil {
+		associateServer.SetAssociateSocket(i.associateSocketWithinLimit(i.udpAssociateSocket))
 	}
 
 	ctx, stopAccepting := context.WithCancel(ctx)
@@ -346,14 +346,14 @@ func stopRecording(recording *peekable.Stream) {
 }
 
 func (i *streamInbound) handleUDPAssociate(ctx context.Context, handler component.TrafficHandler, controlStream spec.Stream, metadata spec.Metadata) {
-	associateHandler, ok := i.proxyServer.(spec.UDPAssociateHandler)
+	associateServer, ok := i.proxyServer.(spec.UDPAssociateServer)
 	if !ok {
 		controlStream.Close()
-		i.logger.Error("Proxy reported a UDP session but does not implement UDPAssociateHandler")
+		i.logger.Error("Proxy reported a UDP session but does not implement UDPAssociateServer")
 		return
 	}
 
-	session, err := associateHandler.Associate(ctx, controlStream, metadata)
+	session, err := associateServer.Associate(ctx, controlStream, metadata)
 	if err != nil {
 		controlStream.Close()
 		if !errors.Is(err, errUDPSessionLimitReached) {
