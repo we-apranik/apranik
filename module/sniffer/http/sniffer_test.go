@@ -102,3 +102,22 @@ func BenchmarkSniffBrowserRequest(b *testing.B) {
 		sniffer.Sniff(request)
 	}
 }
+
+func FuzzSniff(f *testing.F) {
+	f.Add([]byte("GET /index.html HTTP/1.1\r\nHost: example.com:8080\r\n\r\n"))
+	f.Add([]byte("GET / HTTP/1.1\r\nHost: example.com"))
+	f.Add([]byte("GET / HTTP/1.1\r\nhost: [::1]:80\r\n\r\n"))
+	f.Add([]byte{})
+	f.Add([]byte{0x16, 0x03, 0x01})
+
+	sniffer, err := http.NewSnifferModule().NewSniffer()
+	if err != nil {
+		f.Fatalf("NewSniffer: %v", err)
+	}
+	f.Fuzz(func(t *testing.T, payloadPrefix []byte) {
+		result, err := sniffer.Sniff(payloadPrefix)
+		if err == nil && result.Protocol != "http" {
+			t.Errorf("a result without an error has protocol %q, want http", result.Protocol)
+		}
+	})
+}
