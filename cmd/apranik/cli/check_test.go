@@ -139,3 +139,27 @@ func TestCheckRefusesProxyProtocolOnAnOutbound(t *testing.T) {
 		t.Fatalf("runCheck error = %v, want ErrReported", err)
 	}
 }
+
+func TestCheckAcceptsAValidConfig(t *testing.T) {
+	path := writeConfigFile(t, plainInboundsConfig(1080))
+
+	if err := runCheck([]string{"-config", path}); err != nil {
+		t.Fatalf("runCheck = %v, want nil", err)
+	}
+}
+
+func TestCheckRefusesAnUnknownModule(t *testing.T) {
+	path := writeConfigFile(t, `{
+  "version": 1,
+  "inbounds": [{
+    "tag": "in", "listen": "127.0.0.1", "port": 1080, "network": "tcp",
+    "transport": [{"type": "tcp"}],
+    "protocol": {"type": "no-such-protocol"}
+  }],
+  "outbounds": [{"tag": "direct", "protocol": {"type": "freedom"}}]
+}`)
+
+	if err := runCheck([]string{"-config", path}); !errors.Is(err, ErrReported) {
+		t.Fatalf("runCheck error = %v, want ErrReported", err)
+	}
+}
