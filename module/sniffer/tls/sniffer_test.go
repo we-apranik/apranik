@@ -21,7 +21,7 @@ func newSniffer(t *testing.T) spec.Sniffer {
 	return sniffer
 }
 
-func clientHelloFor(t *testing.T, serverName string) []byte {
+func clientHelloFor(t testing.TB, serverName string) []byte {
 	t.Helper()
 
 	clientSide, serverSide := net.Pipe()
@@ -98,4 +98,23 @@ func TestOtherProtocolsAreRefusedAtOnce(t *testing.T) {
 			t.Errorf("%q returned %v, want a refusal", payloadPrefix, err)
 		}
 	}
+}
+
+func FuzzSniff(f *testing.F) {
+	f.Add(clientHelloFor(f, "example.com"))
+	f.Add(clientHelloFor(f, ""))
+	f.Add([]byte{})
+	f.Add([]byte("GET / HTTP/1.1\r\n\r\n"))
+	f.Add([]byte{0x16, 0x03, 0x01, 0xff, 0xff})
+
+	sniffer, err := tls.NewSnifferModule().NewSniffer()
+	if err != nil {
+		f.Fatalf("NewSniffer: %v", err)
+	}
+	f.Fuzz(func(t *testing.T, payloadPrefix []byte) {
+		result, err := sniffer.Sniff(payloadPrefix)
+		if err == nil && result.Protocol != "tls" {
+			t.Errorf("a result without an error has protocol %q, want tls", result.Protocol)
+		}
+	})
 }
