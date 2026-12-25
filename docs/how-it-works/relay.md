@@ -7,7 +7,7 @@
 `relay.Stream(ctx, clientSide, remoteSide, idleTimeout, counters, connectionBytes)` copies both ways until both directions end, then closes both sides.
 
 1. **Two loops.** One goroutine copies uplink, the caller's copies downlink, each with `io.CopyBuffer` and a 32 KiB pooled buffer, so short connections stay off the heap.
-2. **Half-close.** When one direction ends, `CloseWrite` on the other side lets the far end see end-of-input while its reply still flows. A carrier that cannot (`spec.ErrNoHalfClose`) never fails the relay; the final `Close` ends it.
+2. **Half-close.** When one direction ends, `CloseWrite` on the other side lets the far end see end-of-input while its reply still flows. A carrier that cannot (`spec.ErrNoHalfClose`, such as WebSocket) is closed at once, which ends the other direction too; what the other side was still sending is cut. No half-close failure ever fails the relay.
 3. **Cancellation.** `context.AfterFunc` closes both sides when the context ends.
 4. **Idle timeout.** With `idleTimeout` above zero, a timer checks the last read that returned bytes in either direction. After a full silent timeout both sides close and `ErrStreamIdle` returns; otherwise the timer resets for the time left. The handler passes `tcp_idle_timeout` (default 5 minutes, PROVISIONAL); negative disables it.
 5. **Counting.** When there is anything to watch, `observedReader` marks activity and adds to the handler's counters and the connection's byte counter. Otherwise the source is read directly. Uplink is what the client sent, downlink what the outbound returned, above the proxy layer: payload, not wire bytes.

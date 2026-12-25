@@ -240,3 +240,49 @@ func BenchmarkStreamRelayBulkUncounted(b *testing.B) { benchmarkStreamRelayBulk(
 func BenchmarkStreamRelayBulkCountedUnderThreeCounters(b *testing.B) {
 	benchmarkStreamRelayBulk(b, []*stats.Counters{{}, {}, {}})
 }
+
+type halfClosingStream struct{ net.Conn }
+
+func (halfClosingStream) CloseWrite() error { return nil }
+
+func TestACarrierThatCannotHalfCloseIsClosedWhenTheOtherSideEnds(t *testing.T) {
+	client, remote, relayEnded := relayedPipes(t, 0)
+
+	remote.Close()
+
+	select {
+	case err := <-relayEnded:
+		if err != nil {
+			t.Errorf("relay ended with %v, want nil", err)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("the other side closed, but the relay stayed open")
+	}
+	if _, err := client.Read(make([]byte, 1)); err == nil {
+		t.Error("the client was not told the connection ended")
+	}
+}
+
+func TestACarrierThatCanHalfCloseStaysOpenForTheReply(t *testing.T) {
+	client, clientSide := net.Pipe()
+	remoteSide, remote := net.Pipe()
+	t.Cleanup(func() { client.Close(); remote.Close() })
+	relayEnded := make(chan error, 1)
+	go func() {
+		relayEnded <- relay.Stream(context.Background(), halfClosingStream{clientSide}, halfClosingStream{remoteSide}, 0, nil, nil)
+	}()
+
+	remote.Close()
+
+	select {
+	case <-relayEnded:
+		t.Fatal("a carrier that can half-close was closed while the client could still send")
+	case <-time.After(200 * time.Millisecond):
+	}
+	client.Close()
+	select {
+	case <-relayEnded:
+	case <-time.After(2 * time.Second):
+		t.Fatal("the relay did not end after the client closed")
+	}
+}

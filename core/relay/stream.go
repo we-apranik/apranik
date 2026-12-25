@@ -54,8 +54,9 @@ func Stream(ctx context.Context, clientSide, remoteSide spec.Stream, idleTimeout
 	// Buffered for both, and the caller copies one direction itself, so the
 	// errors still arrive in the order the directions ended.
 	copyErrors := make(chan error, 2)
-	go func() { copyErrors <- forwardStream(remoteSide, clientSource) }()
-	copyErrors <- forwardStream(clientSide, remoteSource)
+	var closedForWantOfHalfClose atomic.Bool
+	go func() { copyErrors <- forwardStream(remoteSide, clientSource, &closedForWantOfHalfClose) }()
+	copyErrors <- forwardStream(clientSide, remoteSource, &closedForWantOfHalfClose)
 
 	var firstError error
 	for range 2 {
@@ -74,14 +75,22 @@ func Stream(ctx context.Context, clientSide, remoteSide spec.Stream, idleTimeout
 	}
 }
 
-// A CloseWrite failure never fails the relay: ErrNoHalfClose means the Close in
-// Stream ends the connection instead, and any other failure means the carrier
-func forwardStream(destination spec.Stream, source io.Reader) error {
+// A carrier that cannot half-close (spec.ErrNoHalfClose, WebSocket for one: its Close frame ends both
+// directions) is closed at once when its copy direction ends, which ends the opposite direction too, so
+// the peer sees the end instead of waiting for a byte that will never come. Whatever the opposite
+// direction was still sending is cut, as Xray and sing-box cut it. Any other CloseWrite failure never fails the relay.
+func forwardStream(destination spec.Stream, source io.Reader, closedForWantOfHalfClose *atomic.Bool) error {
 	copyBuffer := streamCopyBuffers.Get().(*[]byte)
 	defer streamCopyBuffers.Put(copyBuffer)
 
 	_, err := io.CopyBuffer(destination, source, *copyBuffer)
-	_ = destination.CloseWrite()
+	if closedForWantOfHalfClose.Load() {
+		err = nil
+	}
+	if errors.Is(destination.CloseWrite(), spec.ErrNoHalfClose) {
+		closedForWantOfHalfClose.Store(true)
+		_ = destination.Close()
+	}
 	return err
 }
 
