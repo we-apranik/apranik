@@ -219,6 +219,36 @@ func TestAFailedDatagramRequestClosesTheServerStream(t *testing.T) {
 	}
 }
 
+type failingStreamProxyClient struct{ err error }
+
+func (c failingStreamProxyClient) RequestStream(context.Context, spec.Stream, spec.Metadata) (spec.Stream, error) {
+	return nil, c.err
+}
+
+func TestAFailedStreamRequestClosesTheServerStreamAndNamesTheOutbound(t *testing.T) {
+	serverStream := closeRecordingStream{closed: make(chan struct{})}
+	refusal := errors.New("refused")
+	proxy := outbound.NewStream(outbound.StreamConfig{
+		Tag:         "proxy",
+		ServerAddr:  proxyServer(t),
+		Dialer:      recordingDialer{serverStream: serverStream, dialed: make(chan spec.Destination, 1)},
+		ProxyClient: failingStreamProxyClient{err: refusal},
+	})
+
+	_, err := proxy.DialStream(context.Background(), spec.Metadata{Network: spec.NetworkTCP})
+	if !errors.Is(err, refusal) {
+		t.Errorf("DialStream = %v, want the client's error", err)
+	}
+	if err == nil || !strings.Contains(err.Error(), `"proxy"`) {
+		t.Errorf("DialStream error %v does not name the outbound's tag", err)
+	}
+	select {
+	case <-serverStream.closed:
+	default:
+		t.Error("the stream to the server was left open")
+	}
+}
+
 type metadataRecordingClient struct {
 	fakeDatagramOverStreamClient
 	metadata chan spec.Metadata
