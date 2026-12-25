@@ -26,6 +26,10 @@ type StreamConfig struct {
 
 	DatagramOverStreamClient spec.DatagramOverStreamProxyClient
 
+	// A protocol whose datagrams go on a second socket, kept by the stream
+	// (SOCKS5 UDP ASSOCIATE). The builder has already granted it its socket.
+	UDPAssociateClient spec.UDPAssociateClient
+
 	XUDPGlobalID *XUDPGlobalIDDeriver
 
 	Logger *logging.Logger
@@ -38,30 +42,32 @@ func NewStream(config StreamConfig) component.Outbound {
 	}
 
 	return &streamOutbound{
-		tag:            config.Tag,
-		serverAddr:     config.ServerAddr,
-		dialer:         config.Dialer,
-		proxyClient:    config.ProxyClient,
-		datagramClient: config.DatagramOverStreamClient,
-		globalID:       config.XUDPGlobalID,
-		logger:         logger.With("outbound", config.Tag),
+		tag:               config.Tag,
+		serverAddr:        config.ServerAddr,
+		dialer:            config.Dialer,
+		proxyClient:       config.ProxyClient,
+		datagramClient:    config.DatagramOverStreamClient,
+		associationClient: config.UDPAssociateClient,
+		globalID:          config.XUDPGlobalID,
+		logger:            logger.With("outbound", config.Tag),
 	}
 }
 
 type streamOutbound struct {
-	tag            string
-	serverAddr     spec.Destination
-	dialer         spec.StreamDialer
-	proxyClient    spec.StreamProxyClient
-	datagramClient spec.DatagramOverStreamProxyClient
-	globalID       *XUDPGlobalIDDeriver
-	logger         *logging.Logger
+	tag               string
+	serverAddr        spec.Destination
+	dialer            spec.StreamDialer
+	proxyClient       spec.StreamProxyClient
+	datagramClient    spec.DatagramOverStreamProxyClient
+	associationClient spec.UDPAssociateClient
+	globalID          *XUDPGlobalIDDeriver
+	logger            *logging.Logger
 }
 
 func (o *streamOutbound) Tag() string { return o.tag }
 
 func (o *streamOutbound) Networks() []spec.Network {
-	if o.datagramClient != nil {
+	if o.datagramClient != nil || o.associationClient != nil {
 		return []spec.Network{spec.NetworkTCP, spec.NetworkUDP}
 	}
 	return []spec.Network{spec.NetworkTCP}
@@ -87,6 +93,9 @@ func (o *streamOutbound) DialStream(ctx context.Context, metadata spec.Metadata)
 }
 
 func (o *streamOutbound) CreateDatagram(ctx context.Context, metadata spec.Metadata) (spec.Datagram, error) {
+	if o.datagramClient == nil && o.associationClient != nil {
+		return o.createAssociatedDatagram(ctx, metadata)
+	}
 	if o.datagramClient == nil {
 		return nil, fmt.Errorf("outbound %q: %w", o.tag, spec.ErrUnsupportedNetwork)
 	}
@@ -102,6 +111,21 @@ func (o *streamOutbound) CreateDatagram(ctx context.Context, metadata spec.Metad
 	default:
 		return nil, fmt.Errorf("outbound %q: the proxy client says %d for where it writes the datagram destination, which is neither value of spec.DatagramDestinationPlacement", o.tag, placement)
 	}
+}
+
+func (o *streamOutbound) createAssociatedDatagram(ctx context.Context, metadata spec.Metadata) (spec.Datagram, error) {
+	controlStream, err := o.dialServer(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	datagram, err := o.associationClient.RequestAssociation(ctx, controlStream, metadata)
+	if err != nil {
+		controlStream.Close()
+		o.logger.Debug("Proxy handshake failed", "error", err)
+		return nil, fmt.Errorf("outbound %q: %w", o.tag, err)
+	}
+	return datagram, nil
 }
 
 func (o *streamOutbound) createDatagramOnOneStream(ctx context.Context, metadata spec.Metadata) (spec.Datagram, error) {
