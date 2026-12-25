@@ -477,8 +477,19 @@ func (b *Builder) buildProxyOutbound(outboundBlueprint blueprint.Outbound) (comp
 		}
 	}
 
+	var associationClient spec.UDPAssociateClient
+	if outboundBlueprint.DatagramOverStreamProxy == nil {
+		if module, carriesAssociation := outboundBlueprint.Proxy.(spec.UDPAssociateClientProvider); carriesAssociation {
+			if associationClient, err = module.NewUDPAssociateClient(); err != nil {
+				dialer.Close()
+				return nil, fmt.Errorf("outbound %q: proxy %q: %w", outboundBlueprint.Tag, outboundBlueprint.Proxy.Info().Name, err)
+			}
+			associationClient.SetAssociateSocket(b.buildOutboundAssociationSocket())
+		}
+	}
+
 	b.logger.With("module", outboundBlueprint.Proxy.Info().Name).
-		Debug("Stream proxy client built", "outbound", outboundBlueprint.Tag, "udp", datagramClient != nil)
+		Debug("Stream proxy client built", "outbound", outboundBlueprint.Tag, "udp", datagramClient != nil || associationClient != nil)
 
 	var globalIDDeriver *outbound.XUDPGlobalIDDeriver
 	if _, carriesMuxCool := outboundBlueprint.Proxy.(spec.MuxCoolConfigurable); carriesMuxCool && outboundBlueprint.MuxCool.XUDPGlobalIDEnabled() {
@@ -491,6 +502,7 @@ func (b *Builder) buildProxyOutbound(outboundBlueprint blueprint.Outbound) (comp
 		Dialer:                   dialer,
 		ProxyClient:              proxyClient,
 		DatagramOverStreamClient: datagramClient,
+		UDPAssociateClient:       associationClient,
 		XUDPGlobalID:             globalIDDeriver,
 		Logger:                   b.logger,
 	}), nil
@@ -518,6 +530,19 @@ func (b *Builder) buildUDPAssociateSocket(bindAddr spec.Endpoint) spec.UDPAssoci
 			return nil, err
 		}
 		return socket, nil
+	}
+}
+
+// What an outbound's association uses for its datagrams: plain UDP, an
+// unconnected socket on no particular address, so one datagram reaches an IPv4
+// or an IPv6 relay. A fresh one per association; lazy like the inbound's.
+func (b *Builder) buildOutboundAssociationSocket() spec.UDPAssociateSocketFunc {
+	return func(ctx context.Context) (spec.Datagram, error) {
+		dialer, err := udp.NewBaseDatagramTransportModule().NewDatagramDialer(b.resolver)
+		if err != nil {
+			return nil, fmt.Errorf("opening a UDP associate socket: %w", err)
+		}
+		return dialer.CreateDatagram(ctx, spec.Endpoint{})
 	}
 }
 
