@@ -10,12 +10,13 @@ Every outbound is a `component.Outbound` ([Component roles](component-roles.md#o
 
 **TCP.** `DialStream` refuses UDP with `spec.ErrUnsupportedNetwork`, dials the server, and calls `RequestStream` on the connected stream. Here an address changes meaning: below it is the proxy server's, above it the real destination. The client sends its request lazily, with the first payload or after `proxy_request_timing.max_delay`. A failed handshake closes the stream.
 
-**UDP.** `Networks` includes UDP only with a datagram-over-stream client. `CreateDatagram` asks where the client writes a destination (`DatagramDestinationIsWritten`):
+**UDP.** `Networks` includes UDP only with a datagram-over-stream client or a UDP ASSOCIATE client (SOCKS5). `CreateDatagram` asks where the client writes a destination (`DatagramDestinationIsWritten`):
 
 | Placement | Protocols | What the outbound does |
 | --- | --- | --- |
 | In every datagram | Trojan, XUDP | One stream for the session, `RequestDatagramOverStream`. With the Global ID on, it first sets `Metadata.XUDPGlobalID` from the session's source |
 | In the stream request | Plain VLESS | Returns a `datagramOverStreamPerDestination` |
+| Own socket | SOCKS5 | `RequestAssociation` on a control stream; datagrams use a bound local socket core grants |
 
 **One stream per destination.** A protocol that names the destination once cannot share a stream, so `datagramOverStreamPerDestination` keeps a datagram per destination:
 

@@ -19,7 +19,8 @@ No module fills `DatagramProxyModule` yet, so:
   Apranik only through a stream inbound: SOCKS5's UDP ASSOCIATE, or Trojan and
   VLESS UDP carried in their stream.
 - An outbound carries UDP only through a protocol that frames it in a stream
-  (Trojan, VLESS), or straight out through `freedom`.
+  (Trojan, VLESS), through SOCKS5's UDP ASSOCIATE (a control stream and a second
+  socket), or straight out through `freedom`.
 - Protocols that send datagrams on their own, such as Shadowsocks UDP, Hysteria and
   TUIC, are not supported. The kind is in the contract so a module can fill it
   later without a change to `spec`.

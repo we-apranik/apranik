@@ -1,7 +1,7 @@
 # SOCKS5
 
 SOCKS5 (RFC 1928): CONNECT, UDP ASSOCIATE, and username and password login
-(RFC 1929). An outbound carries TCP only.
+(RFC 1929). An outbound carries UDP through UDP ASSOCIATE: one control connection and one local UDP socket for each UDP session. It refuses a fragmented datagram, as the inbound does.
 
 ## Structure
 
@@ -67,7 +67,7 @@ Accept UDP ASSOCIATE. The association ends when its control connection closes.
 <span class="cfg cfg-type">integer, bytes</span>
 <span class="cfg cfg-def">Default: <code>8192</code></span>
 
-The largest UDP payload taken from a client, at most 65,507. Match the inbound's
+The largest UDP payload taken from a client (an inbound) or from the proxy (an outbound), at most 65,507. Match the inbound's
 [`udp_max_datagram_size`](../inbound/index.md#udp_max_datagram_size).
 
 ## Outbound fields
