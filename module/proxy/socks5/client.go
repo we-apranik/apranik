@@ -32,33 +32,8 @@ func (c *streamClient) RequestStream(ctx context.Context, underlyingStream spec.
 	defer cancel()
 	defer streamdeadline.BindToContext(ctx, underlyingStream)()
 
-	offered := byte(wire.MethodNoAuth)
-	if c.username != "" {
-		offered = wire.MethodUserPass
-	}
-	if _, err := underlyingStream.Write([]byte{wire.Version5, 1, offered}); err != nil {
-		return nil, fmt.Errorf("socks5: sending greeting: %w", err)
-	}
-
-	var selection [2]byte
-	if _, err := io.ReadFull(underlyingStream, selection[:]); err != nil {
-		return nil, fmt.Errorf("socks5: reading method selection: %w", err)
-	}
-	if selection[0] != wire.Version5 {
-		return nil, fmt.Errorf("socks5: method selection version X'%02X', want X'05'", selection[0])
-	}
-	switch selection[1] {
-	case offered:
-	case wire.MethodNone:
-		return nil, fmt.Errorf("socks5: server accepted none of the methods offered")
-	default:
-		return nil, fmt.Errorf("socks5: server chose method X'%02X', we offered X'%02X'", selection[1], offered)
-	}
-
-	if offered == wire.MethodUserPass {
-		if err := c.sendCredentials(underlyingStream); err != nil {
-			return nil, err
-		}
+	if err := c.negotiate(underlyingStream); err != nil {
+		return nil, err
 	}
 
 	if _, err := underlyingStream.Write(request); err != nil {
@@ -81,6 +56,40 @@ func (c *streamClient) RequestStream(ctx context.Context, underlyingStream spec.
 	}
 
 	return underlyingStream, nil
+}
+
+// The greeting and the login, which every command starts with.
+func (c *streamClient) negotiate(underlyingStream spec.Stream) error {
+
+	offered := byte(wire.MethodNoAuth)
+	if c.username != "" {
+		offered = wire.MethodUserPass
+	}
+	if _, err := underlyingStream.Write([]byte{wire.Version5, 1, offered}); err != nil {
+		return fmt.Errorf("socks5: sending greeting: %w", err)
+	}
+
+	var selection [2]byte
+	if _, err := io.ReadFull(underlyingStream, selection[:]); err != nil {
+		return fmt.Errorf("socks5: reading method selection: %w", err)
+	}
+	if selection[0] != wire.Version5 {
+		return fmt.Errorf("socks5: method selection version X'%02X', want X'05'", selection[0])
+	}
+	switch selection[1] {
+	case offered:
+	case wire.MethodNone:
+		return fmt.Errorf("socks5: server accepted none of the methods offered")
+	default:
+		return fmt.Errorf("socks5: server chose method X'%02X', we offered X'%02X'", selection[1], offered)
+	}
+
+	if offered == wire.MethodUserPass {
+		if err := c.sendCredentials(underlyingStream); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func (c *streamClient) sendCredentials(underlyingStream spec.Stream) error {

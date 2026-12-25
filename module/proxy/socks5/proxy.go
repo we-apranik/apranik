@@ -36,6 +36,24 @@ func (p *Proxy) NewStreamClient() (spec.StreamProxyClient, error) {
 	}, nil
 }
 
+var _ spec.UDPAssociateClientProvider = (*Proxy)(nil)
+
+// What an outbound uses for a UDP session: the same login as NewStreamClient's
+// CONNECT client, then UDP ASSOCIATE. An inbound's UDP is the server's Associate.
+func (p *Proxy) NewUDPAssociateClient() (spec.UDPAssociateClient, error) {
+	if err := p.checkAsClient(); err != nil {
+		return nil, err
+	}
+	return &associationClient{
+		streamClient: streamClient{
+			username:         p.Username,
+			password:         p.Password.Reveal(),
+			handshakeTimeout: p.handshakeTimeout(),
+		},
+		maxDatagramSize: p.maxDatagramSize(),
+	}, nil
+}
+
 func NewProxyModule() spec.StreamProxyModule {
 	return &Proxy{Settings: Settings{UDPRelay: true}}
 }
