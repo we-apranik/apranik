@@ -17,7 +17,7 @@ func withDNS(dns, routing string) string {
     {"tag": "freedom", "protocol": {"type": "freedom"}},
     {"tag": "direct", "protocol": {"type": "freedom"}},
     {"tag": "fragmented", "transport": [{"type": "tcp"}, {"type": "fragment"}], "protocol": {"type": "freedom"}},
-    {"tag": "proxy", "server": "example.com", "server_port": 1080, "transport": [{"type": "tcp"}], "protocol": {"type": "socks5"}}
+    {"tag": "proxy", "server": "example.com", "server_port": 1080, "transport": [{"type": "tcp"}], "protocol": {"type": "http"}}
   ]`, 1)
 	document = strings.TrimSuffix(strings.TrimSpace(document), "}") + `, "dns": ` + dns
 	if routing != "" {
@@ -42,7 +42,7 @@ const everyDNSField = `{
 }`
 
 func TestDNSSectionDecodes(t *testing.T) {
-	document := strings.Replace(withDNS(everyDNSField, ""), `"protocol": {"type": "socks5"}}`, `"protocol": {"type": "socks5"}, "dns_server": "bootstrap"}`, 1)
+	document := strings.Replace(withDNS(everyDNSField, ""), `"protocol": {"type": "http"}}`, `"protocol": {"type": "http"}, "dns_server": "bootstrap"}`, 1)
 	configuration, diagnostics := config.Parse([]byte(document), modules(t))
 	requireNoErrors(t, diagnostics)
 	requireNoErrors(t, config.Check(configuration))
@@ -145,7 +145,7 @@ func TestDNSLoopIsRefusedAndNamed(t *testing.T) {
 	}
 
 	broken := strings.Replace(withDNS(strings.Replace(dns, `"outbound": "proxy"}]`, `"outbound": "proxy"}, {"tag": "os", "type": "system"}]`, 1), ""),
-		`"protocol": {"type": "socks5"}}`, `"protocol": {"type": "socks5"}, "dns_server": "os"}`, 1)
+		`"protocol": {"type": "http"}}`, `"protocol": {"type": "http"}, "dns_server": "os"}`, 1)
 	diagnostics, failed = loadAndCheck(t, broken)
 	if failed {
 		t.Errorf("a dns_server off the loop did not break it: %v", diagnostics.Err())
@@ -158,7 +158,7 @@ func TestOutboundDNSServerRefusals(t *testing.T) {
 	if diagnostics, failed := loadAndCheck(t, freedom); !failed || !find(diagnostics, "outbounds[1].dns_server", "no server name of its own") {
 		t.Errorf("freedom's dns_server was accepted: %v", diagnostics)
 	}
-	unknown := strings.Replace(withDNS(dns, ""), `"protocol": {"type": "socks5"}}`, `"protocol": {"type": "socks5"}, "dns_server": "nope"}`, 1)
+	unknown := strings.Replace(withDNS(dns, ""), `"protocol": {"type": "http"}}`, `"protocol": {"type": "http"}, "dns_server": "nope"}`, 1)
 	if diagnostics, failed := loadAndCheck(t, unknown); !failed || !find(diagnostics, "outbounds[3].dns_server", `"nope"`) {
 		t.Errorf("an unknown dns_server was accepted: %v", diagnostics)
 	}

@@ -25,7 +25,7 @@ func documentWithOutbounds(outbounds, routing string) string {
 
 const (
 	directOutbound = `{"tag": "direct", "protocol": {"type": "freedom"}}`
-	proxyOutbound  = `{"tag": "proxy", "server": "example.com", "server_port": 1080, "transport": [{"type": "tcp"}], "protocol": {"type": "socks5"}}`
+	proxyOutbound  = `{"tag": "proxy", "server": "example.com", "server_port": 1080, "transport": [{"type": "tcp"}], "protocol": {"type": "http"}}`
 )
 
 func groupOutbound(tag, groupType, settings string) string {
@@ -163,8 +163,8 @@ func TestAGroupCarriesUDPOnlyWhenEveryMemberDoes(t *testing.T) {
 		directOutbound, proxyOutbound,
 		groupOutbound("g", "fallback", `{"members": ["direct", "proxy"], `+validProbe+`}`),
 	}, ","), routing))
-	if failed || !find(diagnostics, "routing.rules[0].action.settings.outbound", "cannot carry UDP") {
-		t.Errorf("want a UDP warning for a group with a TCP-only member, got:\n%v", diagnostics)
+	if !failed || !find(diagnostics, "routing.rules[0].action.settings.outbound", "cannot carry UDP") {
+		t.Errorf("want a UDP error for a group with a TCP-only member, got:\n%v", diagnostics)
 	}
 
 	diagnostics, failed = loadAndCheck(t, documentWithOutbounds(strings.Join([]string{

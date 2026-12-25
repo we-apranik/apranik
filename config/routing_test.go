@@ -33,7 +33,7 @@ func withRouting(routing string) string {
   }]`, `"outbounds": [
     {"tag": "freedom", "protocol": {"type": "freedom"}},
     {"tag": "direct", "protocol": {"type": "freedom"}},
-    {"tag": "proxy", "server": "example.com", "server_port": 1080, "transport": [{"type": "tcp"}], "protocol": {"type": "socks5"}}
+    {"tag": "proxy", "server": "example.com", "server_port": 1080, "transport": [{"type": "tcp"}], "protocol": {"type": "http"}}
   ]`, 1)
 	document = strings.TrimSuffix(strings.TrimSpace(document), "}")
 	if hasDatasets {
@@ -153,6 +153,7 @@ func TestRoutingRefusals(t *testing.T) {
 		{"unknown action", `{"rules": [{"action": {"type": "reject"}}], "default_action": {"type": "block"}}`, "routing.rules[0].action.type", `unknown action "reject"`},
 		{"missing action", `{"rules": [{"match": {}}], "default_action": {"type": "block"}}`, "routing.rules[0].action", `"action"`},
 		{"route without outbound", `{"default_action": {"type": "route", "settings": {}}}`, "routing.default_action.settings", `"outbound"`},
+		{"udp to an http proxy", `{"rules": [{"match": {"network": "udp"}, "action": {"type": "route", "settings": {"outbound": "proxy"}}}], "default_action": {"type": "block"}}`, "routing.rules[0].action.settings.outbound", "cannot carry UDP"},
 		{"unknown outbound", `{"default_action": {"type": "route", "settings": {"outbound": "nowhere"}}}`, "routing.default_action.settings.outbound", `"nowhere"`},
 		{"block with settings", `{"default_action": {"type": "block", "settings": {"method": "drop"}}}`, "routing.default_action.settings", "no settings"},
 		{"route setting typo", `{"default_action": {"type": "route", "settings": {"outbond": "proxy"}}}`, "routing.default_action.settings", "outbond"},
@@ -204,7 +205,6 @@ func TestRoutingWarnings(t *testing.T) {
 		{"unknown browser family", `{"rules": [{"action": {"type": "sniff", "settings": {"sniffers": [{"type": "tls"}]}}}, {"match": {"sniffed_browser_family": ["opera"]}, "action": {"type": "block"}}], "default_action": {"type": "block"}}`, "routing.rules[1].match.sniffed_browser_family[0]", `"opera"`},
 		{"sniff nobody reads", `{"rules": [{"action": {"type": "sniff", "settings": {"sniffers": [{"type": "tls"}]}}}, {"match": {"port": [22]}, "action": {"type": "block"}}], "default_action": {"type": "block"}}`, "routing.rules[0].action", "only delays"},
 		{"long sniff timeout", `{"rules": [{"action": {"type": "sniff", "settings": {"sniffers": [{"type": "tls"}], "timeout": "10s"}}}, {"match": {"domain_suffix": ["ir"]}, "action": {"type": "block"}}], "default_action": {"type": "block"}}`, "routing.rules[0].action.settings.timeout", "SSH"},
-		{"udp to a proxy without udp", `{"rules": [{"match": {"network": "udp"}, "action": {"type": "route", "settings": {"outbound": "proxy"}}}], "default_action": {"type": "block"}}`, "routing.rules[0].action.settings.outbound", "cannot carry UDP"},
 	}
 	for _, testCase := range cases {
 		t.Run(testCase.name, func(t *testing.T) {
@@ -300,5 +300,14 @@ func TestParseWithoutBaseDirectoryKeepsRelativePaths(t *testing.T) {
 	requireNoErrors(t, diagnostics)
 	if got := configuration.Datasets[0].File; got != "geosite.dat" {
 		t.Errorf("dataset file = %q, want it left relative", got)
+	}
+}
+
+func TestUDPRoutedToASocks5ProxyIsAccepted(t *testing.T) {
+	document := strings.Replace(withRouting(`{"rules": [{"match": {"network": "udp"}, "action": {"type": "route", "settings": {"outbound": "proxy"}}}], "default_action": {"type": "block"}}`),
+		`"protocol": {"type": "http"}}`, `"protocol": {"type": "socks5"}}`, 1)
+	diagnostics, failed := loadAndCheck(t, document)
+	if failed || find(diagnostics, "routing.rules[0].action.settings.outbound", "cannot carry UDP") {
+		t.Errorf("a socks5 outbound carries UDP through UDP ASSOCIATE, got:\n%v", diagnostics)
 	}
 }

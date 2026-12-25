@@ -190,7 +190,7 @@ func (c routingChecker) checkAction(action blueprint.Action, loc string, fields 
 			return
 		}
 		if fields.Network == spec.NetworkUDP && !carriesUDP(outbound, c.outbounds) {
-			c.diagnostics.warnf(settingsLoc, "outbound %q cannot carry UDP, so UDP routed here is dropped", outbound.Tag)
+			c.diagnostics.errorf(settingsLoc, "outbound %q cannot carry UDP, and this rule routes only UDP to it", outbound.Tag)
 		}
 	case action.Resolve != nil:
 		if server := action.Resolve.Server; server != "" && !c.dnsServers[server] {
@@ -230,7 +230,8 @@ func carriesUDP(outbound blueprint.Outbound, outbounds map[string]blueprint.Outb
 
 func carriesUDPWithout(outbound blueprint.Outbound, outbounds map[string]blueprint.Outbound, visiting map[string]bool) bool {
 	if outbound.Group == nil {
-		return outbound.Freedom != nil || outbound.DatagramOverStreamProxy != nil
+		_, controlsDatagramsByStream := outbound.Proxy.(spec.UDPAssociateClientProvider)
+		return outbound.Freedom != nil || outbound.DatagramOverStreamProxy != nil || controlsDatagramsByStream
 	}
 	if visiting[outbound.Tag] {
 		return false
