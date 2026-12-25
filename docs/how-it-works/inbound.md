@@ -4,7 +4,7 @@ An [inbound](glossary.md#inbound) accepts connections on one listener, runs each
 
 It is made of: the base transport's `StreamListener`; each overlay's server in stack order; a `StreamProxyServer`; optionally the same protocol's datagram-over-stream server, a fallback (a dialer and a destination, always plain TCP) and a UDP associate socket; and the limits `max_tcp_connections` and `max_udp_sessions`.
 
-`Activate(ctx, handler)` grants the associate socket to a proxy server implementing `spec.UDPAssociateHandler`, only when there is one to grant (so a proxy never answers with a general failure instead of "not supported"), then starts the accept loop.
+`Activate(ctx, handler)` grants the associate socket to a proxy server implementing `spec.UDPAssociateServer`, only when there is one to grant (so a proxy never answers with a general failure instead of "not supported"), then starts the accept loop.
 
 ## The accept loop
 
@@ -44,7 +44,7 @@ Closed, reset or silent connections never go to the fallback: only a protocol as
 `core/inbound/mixed` serves SOCKS5 and HTTP on one port. Core builds it, not a module, because a module may not import `socks5` and `http`.
 
 - `AcceptStream` peeks exactly one byte under `first_byte_timeout` (default 10 seconds, PROVISIONAL): `0x05` goes to SOCKS5, anything else to HTTP.
-- It forwards `UDPAssociateHandler` to SOCKS5. `PeekExactly` never reads further, since core hands `Associate` its own carrier and nothing may stay buffered in mixed's wrapper.
+- It forwards `UDPAssociateServer` to SOCKS5. `PeekExactly` never reads further, since core hands `Associate` its own carrier and nothing may stay buffered in mixed's wrapper.
 - When both halves can change users it is a `UserManager`, pushing each user to both with an undo.
 
 Accepted cost: core knows one byte of two wire formats.

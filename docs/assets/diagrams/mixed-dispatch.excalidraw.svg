@@ -27,7 +27,7 @@
 <text x="590.0" y="217.7" text-anchor="middle" font-size="12">PeekExactly(1)</text>
 <text x="590.0" y="233.9" text-anchor="middle" font-size="12">0x05 → SOCKS5 server</text>
 <text x="590.0" y="250.1" text-anchor="middle" font-size="12">anything else → HTTP server</text>
-<text x="590.0" y="266.3" text-anchor="middle" font-size="12">forwards UDPAssociateHandler</text>
+<text x="590.0" y="266.3" text-anchor="middle" font-size="12">forwards UDPAssociateServer</text>
 <rect x="760" y="100" width="230" height="120" rx="10" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
 <text x="875.0" y="139.6" text-anchor="middle" font-size="13" font-weight="bold">socks5 module</text>
 <text x="875.0" y="155.8" text-anchor="middle" font-size="12">CONNECT → payload stream</text>

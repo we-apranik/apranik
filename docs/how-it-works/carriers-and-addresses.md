@@ -32,7 +32,8 @@ caches answers.
 
 `Metadata` (network, destination, source, inbound
 tag, user, sniff result), and for SOCKS5's second socket
-`UDPAssociateSocketFunc` plus the optional `UDPAssociateHandler` a proxy server
-implements to receive it. `Router`, `TrafficHandler`, `Inbound` and `Outbound`
+`UDPAssociateSocketFunc` plus the optional `UDPAssociateServer` a proxy server
+implements to receive it, and `UDPAssociateClient` for the outbound side
+(both embed `UDPAssociateSocketSetter`). `Router`, `TrafficHandler`, `Inbound` and `Outbound`
 are not module contract: modules never use them, so they live in
 `core/component`.
